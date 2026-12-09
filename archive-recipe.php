@@ -157,6 +157,7 @@ function foods_recipe_archive_format_item($recipe_post) {
         'title' => get_the_title($recipe_id),
         'slug' => $recipe_post->post_name,
         'permalink' => get_permalink($recipe_id),
+        'card_link' => foods_get_recipe_card_link($recipe_id),
         'date' => get_the_date('Y.m.d', $recipe_id),
         'datetime' => get_the_date('Y-m-d', $recipe_id),
         'excerpt' => get_the_excerpt($recipe_id),
@@ -216,6 +217,15 @@ $recipe_query = new WP_Query([
 ]);
 remove_filter('posts_where', 'foods_recipe_search_where', 10);
 $recipe_total_pages = (int) $recipe_query->max_num_pages;
+$recipe_visible_page_limit = 5;
+$recipe_first_visible_page = max(1, min(
+    $recipe_paged - intdiv($recipe_visible_page_limit, 2),
+    $recipe_total_pages - $recipe_visible_page_limit + 1
+));
+$recipe_last_visible_page = min(
+    max(1, $recipe_total_pages),
+    $recipe_first_visible_page + $recipe_visible_page_limit - 1
+);
 $recipe_page_url = static function ($page) use ($recipe_is_search, $recipe_search, $recipe_archive_url, $recipe_per_page, $recipe_test_all) {
     if (!$recipe_is_search) {
         return get_pagenum_link($page);
@@ -390,15 +400,6 @@ get_header();
             <?php if (!$recipe_is_search) : ?>
             <div class="p-recipe-archive__decorations" aria-hidden="true">
                 <span class="p-recipe-archive__decoration p-recipe-archive__decoration--scale"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--cup"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--spoon"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--bowl"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--glove"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--cutter"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--cutter-medium"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--cutter-small"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--ladle"></span>
-                <span class="p-recipe-archive__decoration p-recipe-archive__decoration--apron"></span>
                 <span class="p-recipe-archive__decoration p-recipe-archive__decoration--tools"></span>
             </div>
             <?php endif; ?>
@@ -410,6 +411,10 @@ get_header();
                 </div>
             <?php else : ?>
                 <h2 id="recipe-list-title" class="p-recipe-archive__list-title">新着レシピ</h2>
+                <p class="c-recipe-external-notice p-recipe-archive__external-notice">
+                    <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
+                    <span>ふれあい交差点レシピに移動します</span>
+                </p>
             <?php endif; ?>
             <?php if (empty($recipe_items)) : ?>
                 <div class="p-recipe-archive__empty">
@@ -417,10 +422,52 @@ get_header();
                     <a href="<?php echo esc_url($recipe_archive_url); ?>">レシピトップへ戻る</a>
                 </div>
             <?php else : ?>
+            <?php
+            $recipe_sp_card_decorations = [
+                1 => ['cup'],
+                3 => ['spoon'],
+                4 => ['bowl'],
+                6 => ['glove'],
+                7 => ['cutter'],
+                9 => ['ladle', 'apron'],
+            ];
+            $recipe_two_column_decorations = [
+                0 => ['scale'],
+                1 => ['cup', 'tools'],
+                2 => ['glove'],
+                6 => ['cutter-medium'],
+                8 => ['cutter-small', 'ladle'],
+                9 => ['bowl', 'apron'],
+            ];
+            $recipe_three_column_decorations = [
+                0 => ['glove'],
+                1 => ['scale', 'tools'],
+                2 => ['cup'],
+                6 => ['cutter-medium'],
+                8 => ['bowl'],
+                9 => ['ladle'],
+                11 => ['apron'],
+            ];
+            $recipe_laptop_card_decorations = [
+                0 => ['scale', 'glove'],
+                1 => ['tools'],
+                2 => ['cup'],
+                5 => ['bowl'],
+                6 => ['cutter-medium'],
+                9 => ['ladle'],
+                11 => ['apron'],
+            ];
+            $recipe_card_decorations = [
+                'sp-card' => $recipe_sp_card_decorations,
+                'two-column-card' => $recipe_two_column_decorations,
+                'laptop-card' => $recipe_laptop_card_decorations,
+                'three-column-card' => $recipe_three_column_decorations,
+            ];
+            ?>
             <div class="c-recipe-card-wrapper p-recipe-archive__card-list">
                 <?php foreach ($recipe_items as $recipe_index => $recipe_item) :
                     $recipe_title = $recipe_item['title'] ?? '';
-                    $recipe_url = $recipe_item['permalink'] ?? '#';
+                    $recipe_link = $recipe_item['card_link'];
                     $recipe_image = $recipe_item['image'] ?? null;
                     $recipe_image_url = !empty($recipe_image['url']) ? $recipe_image['url'] : get_template_directory_uri() . '/img/component/no-image.png';
                     $recipe_image_alt = !empty($recipe_image['alt']) ? $recipe_image['alt'] : $recipe_title;
@@ -431,10 +478,22 @@ get_header();
                     $recipe_time = $recipe_item['cooking_time'] ?? '';
                     $recipe_datetime = foods_recipe_archive_format_duration_datetime($recipe_time);
                     ?>
-                    <a href="<?php echo esc_url($recipe_url); ?>" class="c-recipe-card-wrapper-link p-recipe-archive__card-link">
+                    <a href="<?php echo esc_url($recipe_link['url']); ?>" class="c-recipe-card-wrapper-link p-recipe-archive__card-link"<?php if ($recipe_link['is_external']) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                         <article class="c-recipe-card p-recipe-archive__card">
+                            <?php if (!$recipe_is_search) : ?>
+                                <?php foreach ($recipe_card_decorations as $layout => $decorations) : ?>
+                                    <?php foreach ($decorations[$recipe_index] ?? [] as $decoration) : ?>
+                                        <span class="p-recipe-archive__decoration p-recipe-archive__decoration--<?php echo esc_attr($layout); ?> p-recipe-archive__decoration--<?php echo esc_attr($decoration); ?>" aria-hidden="true"></span>
+                                    <?php endforeach; ?>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
                             <p class="c-recipe-card__title"><?php echo esc_html($recipe_title); ?></p>
-                            <?php if ($recipe_category !== '') : ?>
+                            <?php if (!$recipe_is_search) : ?>
+                                <div class="c-recipe-card__external-info">
+                                    <p class="c-recipe-card__category"><?php echo esc_html($recipe_category); ?></p>
+                                    <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
+                                </div>
+                            <?php elseif ($recipe_category !== '') : ?>
                                 <p class="c-recipe-card__category"><?php echo esc_html($recipe_category); ?></p>
                             <?php endif; ?>
                             <img class="c-recipe-card__img" src="<?php echo esc_url($recipe_image_url); ?>" alt="<?php echo esc_attr($recipe_image_alt); ?>">
@@ -463,23 +522,29 @@ get_header();
             <?php endif; ?>
             <?php if ($recipe_is_search || $recipe_total_pages > 1) : ?>
                 <nav class="c-archive-pagination p-recipe-archive__pagination" aria-label="レシピのページ切り替え">
-                    <?php for ($page_number = 1; $page_number <= max(1, $recipe_total_pages); $page_number++) : ?>
+                    <?php if ($recipe_first_visible_page > 1) : ?>
+                        <a class="c-archive-pagination__previous" href="<?php echo esc_url($recipe_page_url($recipe_paged - 1)); ?>" aria-label="前のページ"></a>
+                    <?php endif; ?>
+                    <?php for ($page_number = $recipe_first_visible_page; $page_number <= $recipe_last_visible_page; $page_number++) : ?>
                         <?php if ($page_number === $recipe_paged) : ?>
                             <span class="c-archive-pagination__item is-current" aria-current="page"><?php echo esc_html($page_number); ?></span>
                         <?php else : ?>
                             <a class="c-archive-pagination__item" href="<?php echo esc_url($recipe_page_url($page_number)); ?>"><?php echo esc_html($page_number); ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
-                    <?php if ($recipe_paged < $recipe_total_pages) : ?>
+                    <?php if ($recipe_last_visible_page < $recipe_total_pages) : ?>
                         <a class="c-archive-pagination__next" href="<?php echo esc_url($recipe_page_url($recipe_paged + 1)); ?>" aria-label="次のページ"></a>
                     <?php endif; ?>
                 </nav>
             <?php endif; ?>
             <div class="p-recipe-archive__source">
                 <span class="p-recipe-archive__source-label">【出典】</span>
-                <a class="p-recipe-archive__source-link" href="https://www.kurashiru.com/" target="_blank" rel="noopener noreferrer">
-                    <img class="p-recipe-archive__source-logo" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/logo_kurashiru.svg'); ?>" alt="クラシル">
-                    <span class="p-recipe-archive__source-url">https://www.kurashiru.com/</span>
+                <a class="p-recipe-archive__source-link" href="https://cgc-kitchen365.jp/" target="_blank" rel="noopener noreferrer">
+                    <span class="p-recipe-archive__source-brand">
+                        <img class="p-recipe-archive__source-logo" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/logo_fureai.png'); ?>" alt="ふれ愛交差点">
+                        <span class="p-recipe-archive__source-mark">®</span>
+                    </span>
+                    <span class="p-recipe-archive__source-url">https://cgc-kitchen365.jp/</span>
                 </a>
             </div>
         </section>

@@ -333,7 +333,7 @@
 
         return [
             'title' => $title,
-            'url' => get_permalink($post_id),
+            'link' => foods_get_recipe_card_link($post_id),
             'category' => $category,
             'cooking_time' => $cooking_time,
             'duration' => $duration,
@@ -706,34 +706,47 @@
     <!-- レシピ/バナー start -->
     <div class="c-bg p-front-page__bg--recipe no-image">
         <section class="p-front-page__recipe">
-            <!-- 背景画像(position配置) start -->
-            <div class="c-bg__positioned p-front-page__bg--recipe--01"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--02"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--03"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--04"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--05"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--06"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--07"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--08"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--09"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--10"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--11"></div>
-            <div class="c-bg__positioned p-front-page__bg--recipe--12"></div>
-            <!-- 背景画像(position配置) end -->
+            <span class="c-bg__positioned p-front-page__bg--recipe--01" aria-hidden="true"></span>
+            <span class="c-bg__positioned p-front-page__bg--recipe--05" aria-hidden="true"></span>
 
-            <!-- タイトル start -->
-            <h1 class="c-section__title">レシピ</h1>
-            <p class="c-section__title--sub">Recipe</p>
-            <!-- タイトル end -->
+            <div class="p-front-page__recipe__heading">
+                <span class="c-bg__positioned p-front-page__bg--recipe--02" aria-hidden="true"></span>
+                <span class="c-bg__positioned p-front-page__bg--recipe--03" aria-hidden="true"></span>
+                <h1 class="c-section__title">レシピ<span class="c-bg__positioned p-front-page__bg--recipe--04" aria-hidden="true"></span></h1>
+                <p class="c-section__title--sub">Recipe</p>
+            </div>
 
+            <p class="c-recipe-external-notice p-front-page__recipe__external-notice">
+                <span class="c-bg__positioned p-front-page__bg--recipe--07" aria-hidden="true"></span>
+                <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
+                <span class="p-front-page__recipe__external-notice-mobile">ふれあい交差点レシピに移動します</span>
+                <span class="p-front-page__recipe__external-notice-desktop">外部URLに移動します</span>
+            </p>
             <div class="c-recipe-card-wrapper">
-                <?php foreach ($front_recipe_items as $front_recipe_item): ?>
-                    <a href="<?php echo esc_url($front_recipe_item['url']); ?>" class="c-recipe-card-wrapper-link">
+                <?php foreach ($front_recipe_items as $recipe_index => $front_recipe_item): ?>
+                    <a href="<?php echo esc_url($front_recipe_item['link']['url']); ?>" class="c-recipe-card-wrapper-link"<?php if ($front_recipe_item['link']['is_external']) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                         <article class="c-recipe-card">
-                            <p class="c-recipe-card__title"><?php echo esc_html($front_recipe_item['title']); ?></p>
-                            <?php if ($front_recipe_item['category'] !== ''): ?>
-                                <p class="c-recipe-card__category"><?php echo esc_html($front_recipe_item['category']); ?></p>
+                            <?php if ($recipe_index === 0): ?>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--06" aria-hidden="true"></span>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--08 p-front-page__recipe__decoration--mobile" aria-hidden="true"></span>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--09 p-front-page__recipe__decoration--desktop" aria-hidden="true"></span>
+                            <?php elseif ($recipe_index === 1): ?>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--08 p-front-page__recipe__decoration--tablet" aria-hidden="true"></span>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--09 p-front-page__recipe__decoration--tablet" aria-hidden="true"></span>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--10 p-front-page__recipe__decoration--mobile" aria-hidden="true"></span>
+                            <?php elseif ($recipe_index === 2): ?>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--08 p-front-page__recipe__decoration--desktop" aria-hidden="true"></span>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--09 p-front-page__recipe__decoration--mobile" aria-hidden="true"></span>
+                            <?php elseif ($recipe_index === 3): ?>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--10 p-front-page__recipe__decoration--tablet" aria-hidden="true"></span>
+                            <?php elseif ($recipe_index === 4): ?>
+                                <span class="c-bg__positioned p-front-page__bg--recipe--10 p-front-page__recipe__decoration--desktop" aria-hidden="true"></span>
                             <?php endif; ?>
+                            <p class="c-recipe-card__title"><?php echo esc_html($front_recipe_item['title']); ?></p>
+                            <div class="c-recipe-card__external-info">
+                                <p class="c-recipe-card__category"><?php echo esc_html($front_recipe_item['category']); ?></p>
+                                <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
+                            </div>
                             <picture>
                                 <img
                                     class="c-recipe-card__img"
@@ -755,12 +768,14 @@
                         </article>
                     </a>
                 <?php endforeach; ?>
+                <span class="c-bg__positioned p-front-page__bg--recipe--07 p-front-page__recipe__leaf-mobile" aria-hidden="true"></span>
             </div>
 
             <a class="p-front-page__recipe__all" href="<?php echo esc_url(get_post_type_archive_link('recipe')); ?>">
-                <button class="c-btn c-btn--common--green">もっと見る</button>
+                <span class="c-bg__positioned p-front-page__bg--recipe--11" aria-hidden="true"></span>
+                <span class="c-bg__positioned p-front-page__bg--recipe--12" aria-hidden="true"></span>
+                <button class="c-btn c-btn--common--green">レシピ一覧を見る</button>
             </a>
-            <a class="p-front-page__recipe__hureai" href="https://www.cgcjapan.co.jp/fureai/" target="_blank" rel="noopener noreferrer">ふれ愛交差点レシピ集はこちら</a>
 
             <div class="p-front-page__recipe__banner--wrapper">
                 <a class="c-pop p-front-page__recipe__banner u-margin-top--38" <?php foods_footer_app_link_attributes(); ?>>

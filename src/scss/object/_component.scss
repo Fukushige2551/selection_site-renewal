@@ -437,6 +437,25 @@ font-family: $font-family-ZenKakuAntique;
 .c-recipe-card-wrapper-link {
     display: block;
 }
+.c-recipe-external-icon {
+    display: block;
+    flex: none;
+}
+.c-recipe-external-notice {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    color: #848484;
+    font-family: $font-family-ZenKaku;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    text-align: right;
+}
 .c-recipe-card {
     position: relative;
     background-color: #FFF7DF;
@@ -459,6 +478,20 @@ font-family: $font-family-ZenKakuAntique;
         font-family: $font-family-NotoSans;
         font-weight: $font-weight-regular;
         line-height: 1;
+    }
+
+    &__external-info {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 6px;
+
+        .c-recipe-card__category {
+            overflow-wrap: anywhere;
+            line-height: 1.25;
+        }
     }
 
     &__img {
@@ -489,6 +522,109 @@ font-family: $font-family-ZenKakuAntique;
 
     &__clock {
         aspect-ratio: 21.05 / 24.06;
+    }
+}
+
+:is(.p-front-page__recipe, .p-recipe-archive:not(.p-recipe-archive--results)) .c-recipe-card {
+    width: 63.33vw;
+    aspect-ratio: 247 / 134;
+    border-radius: 0 15.38vw 15.38vw 0;
+    padding: 8.20vw 3.33vw 0 19.23vw;
+
+    &__title {
+        font-size: 4.10vw;
+        margin-bottom: 3vw;
+    }
+    &__category {
+        font-size: 4.10vw;
+    }
+    &__img {
+        left: -24.61vw;
+        width: 41.76vw;
+        aspect-ratio: 162.89 / 150.24;
+    }
+    &__time {
+        left: -24.61vw;
+        gap: 1.54vw;
+        width: 20.04vw;
+        aspect-ratio: 78.19 / 32.08;
+        font-size: 3.33vw;
+        border-radius: 4.10vw;
+    }
+    &__clock {
+        width: 5.39vw;
+    }
+
+    &__img {
+        object-fit: fill;
+    }
+
+    @media (max-width: 767.98px) {
+        &__external-info {
+            width: 36.5vw;
+        }
+    }
+
+    @media (min-width: 768px) {
+        width: 32.16vw;
+        aspect-ratio: 247 / 134;
+        padding: 4.16vw 3.6vw 3.59vw 9.76vw;
+
+        &__title {
+            font-size: 2.08vw;
+            margin-bottom: 2.08vw;
+        }
+        &__category {
+            font-size: 2.08vw;
+        }
+        &__img {
+            left: -12.50vw;
+            width: 21.20vw;
+        }
+        &__time {
+            left: -12.4vw;
+            gap: 0.78vw;
+            width: 10.18vw;
+            font-size: 1.69vw;
+        }
+        &__clock {
+            width: 2.74vw;
+            aspect-ratio: 21.05 / 24.06;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        width: 14.79vw;
+        aspect-ratio: 284 / 134;
+        padding: 2.08vw 2.70vw 1.09vw 3.33vw;
+
+        &__title {
+            font-size: calc(0.93vw * var(--pc-font-scale));
+            margin-bottom: 0.52vw;
+        }
+        &__category {
+            font-size: calc(0.83vw * var(--pc-font-scale));
+        }
+        &__img {
+            left: -5.57vw;
+            width: 8.48vw;
+        }
+        &__time {
+            left: -5.51vw;
+            gap: 0.31vw;
+            width: 4.07vw;
+            font-size: calc(0.67vw * var(--pc-font-scale));
+        }
+        &__clock {
+            width: 1.09vw;
+        }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1279.98px) {
+        &__external-info .c-recipe-external-icon {
+            width: 1vw;
+            height: auto;
+        }
     }
 }
 
@@ -913,15 +1049,21 @@ font-size: 0.83vw;
         color: #fff;
     }
 
-    &__next {
+    &__next,
+    &__previous {
         display: block;
         width: 0;
         height: 0;
-        margin-left: 0.51vw;
+        margin-inline-start: 0.51vw;
         border-top: 1.79vw solid transparent;
         border-bottom: 1.79vw solid transparent;
         border-left: 2.56vw solid #8a8a8a;
         text-decoration: none;
+    }
+
+    &__previous {
+        direction: rtl;
+        transform: scaleX(-1);
     }
 }
 
@@ -936,8 +1078,9 @@ font-size: 0.83vw;
             font-size: 1.82vw;
         }
 
-        &__next {
-            margin-left: 0.26vw;
+        &__next,
+        &__previous {
+            margin-inline-start: 0.26vw;
             border-top-width: 0.91vw;
             border-bottom-width: 0.91vw;
             border-left-width: 1.3vw;
@@ -956,8 +1099,9 @@ font-size: 0.83vw;
             font-size: 1.37vw;
         }
 
-        &__next {
-            margin-left: 0.2vw;
+        &__next,
+        &__previous {
+            margin-inline-start: 0.2vw;
             border-top-width: 0.68vw;
             border-bottom-width: 0.68vw;
             border-left-width: 0.98vw;
@@ -977,8 +1121,9 @@ font-size: 0.83vw;
             line-height: 1;
         }
 
-        &__next {
-            margin-left: 0.2vw;
+        &__next,
+        &__previous {
+            margin-inline-start: 0.2vw;
             border-top-width: 0.36vw;
             border-bottom-width: 0.36vw;
             border-left-width: 0.68vw;

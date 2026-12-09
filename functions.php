@@ -1931,6 +1931,17 @@ function foods_sync_selection_commitment_scf_fields() {
     return foods_sync_scf_field_group(foods_get_selection_commitment_field_group());
 }
 
+function foods_get_recipe_card_link($post_id) {
+    $url = esc_url_raw((string) get_post_meta($post_id, 'recipe_external_url', true), ['http', 'https']);
+    $parts = wp_parse_url($url);
+    $is_external = !empty($parts['scheme']) && !empty($parts['host']);
+
+    return [
+        'url' => $is_external ? $url : get_permalink($post_id),
+        'is_external' => $is_external,
+    ];
+}
+
 /**
  * レシピのSCFフィールドをDBに登録
  */
@@ -1949,6 +1960,14 @@ function foods_get_recipe_field_group() {
                 'return_format' => 'id',
                 'preview_size' => 'medium',
                 'library' => 'all',
+            ],
+            [
+                'key' => 'field_recipe_external_url',
+                'label' => 'レシピの外部URL',
+                'name' => 'recipe_external_url',
+                'type' => 'url',
+                'required' => 0,
+                'instructions' => 'カードから開くレシピ詳細ページのURLです。',
             ],
             [
                 'key' => 'field_recipe_summary',
@@ -2159,7 +2178,7 @@ function foods_register_recipe_scf_fields() {
         return;
     }
 
-    $version = '20261029-recipe-unified-image';
+    $version = '20261209-recipe-external-url';
     if (get_option('foods_recipe_scf_fields_version') === $version) {
         return;
     }
@@ -2233,6 +2252,34 @@ function register_recipe_post_type() {
     ]);
 }
 add_action('init', 'register_recipe_post_type');
+
+add_action('current_screen', static function ($screen) {
+    if ($screen->base !== 'post' || $screen->post_type !== 'recipe') {
+        return;
+    }
+
+    // Keep legacy values available to existing recipes without showing their inputs.
+    foreach (['editor', 'excerpt', 'thumbnail'] as $feature) {
+        remove_post_type_support('recipe', $feature);
+    }
+
+    foreach ([
+        'summary',
+        'servings',
+        'ingredients',
+        'preparation',
+        'steps',
+        'tips',
+        'source_url',
+    ] as $name) {
+        add_filter('acf/prepare_field/key=field_recipe_' . $name, '__return_false');
+    }
+});
+
+add_action('add_meta_boxes_recipe', static function () {
+    remove_meta_box('acf-group_foods_recipe_provenance', 'recipe', 'normal');
+    remove_meta_box('acf-group_foods_recipe_instruction_names', 'recipe', 'normal');
+}, 20);
 
 function foods_register_recipe_taxonomies() {
     $common_args = [

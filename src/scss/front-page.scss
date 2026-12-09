@@ -136,91 +136,91 @@
 
             &--01 {
                 @include backgroundImg("#{$img-path}page/front-page/svg/bg_recipe-01.svg");
-                top: -22.35vw;
+                top: -23.48vw;
                 left: 0;
                 width: 23.33vw;
                 aspect-ratio: 91 / 129;
             }
             &--02 {
+                top: -8.46vw;
+                left: 25.87vw;
                 @include backgroundImg("#{$img-path}page/front-page/svg/bg_recipe-02.svg");
-                top: 0.98vw;
-                left: 26.15vw;
                 width: 13.58vw;
                 aspect-ratio: 53 / 73.5;
             }
             &--03 {
+                top: -15.38vw;
+                left: 49.79vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-03.png");
-                top: -7.25vw;
-                right: 31.75vw;
                 width: 19.35vw;
                 aspect-ratio: 75.5 / 37;
             }
             &--04 {
+                top: -4.67vw;
+                left: calc(100% + 1.94vw);
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-04.png");
-                top: 4.57vw;
-                right: 25.64vw;
                 width: 15.64vw;
                 aspect-ratio: 61 / 74.5;
             }
             &--05 {
                 @include backgroundImg("#{$img-path}page/front-page/svg/bg_recipe-05.svg");
-                top: -5.43vw;
+                top: -17.4vw;
                 right: 12.48vw;
                 width: 10.33vw;
                 aspect-ratio: 40.31 / 124.02;
                 z-index: 1;
             }
             &--06 {
+                top: 32.03vw;
+                left: -32.54vw;
                 @include backgroundImg("#{$img-path}page/front-page/svg/bg_recipe-06.svg");
-                top: 55.59vw;
-                left: 0;
                 width: 13.58vw;
                 aspect-ratio: 53 / 26;
             }
             &--07 {
+                top: -1vw;
+                left: calc(100% + 1.5vw);
                 @include backgroundImg("#{$img-path}page/front-page/svg/bg_recipe-07.svg");
-                top: 54.82vw;
-                right: 18.20vw;
                 width: 12.05vw;
                 aspect-ratio: 47 / 41;
                 z-index: 1;
             }
             &--08 {
+                top: 28.72vw;
+                left: 56.86vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-08.png");
-                top: 64.05vw;
-                right: 3.41vw;
                 width: 7.94vw;
                 aspect-ratio: 31 / 33.5;
                 z-index: 1;
             }
             &--09 {
+                top: -7.71vw;
+                left: 15.38vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-09.png");
-                top: 103.80vw;
-                left: 47.69vw;
                 width: 9.23vw;
                 aspect-ratio: 36 / 40.5;
                 z-index: 1;
             }
             &--10 {
+                top: 30vw;
+                left: 35.9vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-10.png");
-                top: 98.67vw;
-                right: 19.30vw;
                 width: 12.56vw;
                 aspect-ratio: 49 / 33.5;
                 z-index: 1;
             }
             &--11 {
+                top: -8.92vw;
+                left: -21.28vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-11.png");
-                top: 158.16vw;
-                left: 5.38vw;
                 width: 17.17vw;
                 aspect-ratio: 67 / 28;
                 z-index: 1;
             }
             &--12 {
+                top: -20.23vw;
+                left: 46.92vw;
                 @include backgroundImg("#{$img-path}page/front-page/svg/bg_recipe-12.svg");
-                top: 145.59vw;
-                right: 5.12vw;
                 width: 17.94vw;
                 aspect-ratio: 70 / 61;
                 z-index: 1;
@@ -813,6 +813,17 @@
         z-index: 1;
         padding-top: 7.69vw;
 
+        &__heading {
+            position: relative;
+            display: flow-root;
+
+            > .c-section__title {
+                position: relative;
+                width: max-content;
+                margin-inline: auto;
+            }
+        }
+
         .c-section__title {
             &--sub {
                 margin-bottom: 7.17vw;
@@ -820,39 +831,11 @@
         }
 
         .c-recipe-card {
-            width: 63.33vw;
-            aspect-ratio: 247 / 134;
             margin-left: 32.30vw;
-            border-radius: 0 15.38vw 15.38vw 0;
             margin-bottom: 9.23vw;
-            padding: 8.20vw 3.33vw 0 19.23vw;
 
             &:last-of-type {
                 margin-bottom: 10.25vw;
-            }
-
-            &__title {
-                font-size: 4.10vw;
-                margin-bottom: 3vw;
-            }
-            &__category {
-                font-size: 4.10vw;
-            }
-            &__img {
-                left: -24.61vw;
-                width: 41.76vw;
-                aspect-ratio: 162.89 / 150.24;
-            }
-            &__time {
-                left: -24.61vw;
-                gap: 1.54vw;
-                width: 20.04vw;
-                aspect-ratio: 78.19 / 32.08;
-                font-size: 3.33vw;
-                border-radius: 4.10vw;
-            }
-            &__clock {
-                width: 5.39vw;
             }
         }
         .c-recipe-card-wrapper-link {
@@ -861,34 +844,17 @@
             }
         }
         &__all {
+            position: relative;
             display: block;
             width: 44.35vw;
             aspect-ratio: 173 / 54;
             margin: 0 auto 10.92vw;
         }
-        &__hureai {
-            display: block;
-            position: relative;
-            color: #103675;
-            font-family: $font-family-ZenKaku;
-            font-size: 4.10vw;
-            font-weight: bold;
-            letter-spacing: 10%;
-            text-align: center;
-            width: 67.69vw;
-            margin: 0 auto 0 17.69vw;
-            padding-bottom: 1vw;
-
-            &::after {
-                content: "";
-                position: absolute;
-                bottom: -1vw;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 64.61vw;
-                height: 1px;
-                background-color: #103675;
-            }
+        &__external-notice {
+            margin: 0 4.36vw 3vw;
+        }
+        &__external-notice-desktop {
+            display: none;
         }
         &__banner {
             display: block;
@@ -1385,23 +1351,23 @@
                 aspect-ratio: 120.52 / 128.93;
             }
             &--02 {
+                top: -2.4vw;
+                left: 38vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-pc-02.png");
-                top: -1.2vw;
-                left: 38.54vw;
                 width: 6.90vw;
                 aspect-ratio: 53 / 73.5;
             }
             &--03 {
+                top: -6.9vw;
+                left: 48.24vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-pc-03.png");
-                top: -3.4vw;
-                right: 41.38vw;
                 width: 9.83vw;
                 aspect-ratio: 75.5 / 37;
             }
             &--04 {
+                top: -1.6vw;
+                left: calc(100% + 0.12vw);
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-pc-04.png");
-                top: 2.8vw;
-                right: 36.98vw;
                 width: 7.94vw;
                 aspect-ratio: 61 / 75;
             }
@@ -1414,53 +1380,53 @@
                 z-index: 1;
             }
             &--06 {
+                top: 18.4vw;
+                left: -17.03vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-pc-06.png");
-                top: 30vw;
-                left: 1.43vw;
                 width: 8.07vw;
                 aspect-ratio: 62 / 29;
             }
             &--07 {
+                top: 20vw;
+                left: calc(100% + -53.5vw);
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-07.png");
-                top: 26vw;
-                right: 57.68vw;
                 width: 6.90vw;
                 aspect-ratio: 53 / 47;
             }
             &--08 {
+                top: 16.48vw;
+                left: 20.78vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-08.png");
-                top: 8.2vw;
-                right: 11vw;
                 width: 4.68vw;
                 aspect-ratio: 36 / 39;
                 z-index: 1;
             }
             &--09 {
+                top: 14.97vw;
+                left: 26.13vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-09.png");
-                top: 24vw;
-                left: 92.18vw;
                 width: 5.85vw;
                 aspect-ratio: 45 / 50;
             }
             &--10 {
+                top: -2.6vw;
+                left: 15.93vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-10.png");
-                top: 33vw;
-                right: 12.53vw;
                 width: 6.38vw;
                 aspect-ratio: 49 / 34;
             }
             &--11 {
+                top: -7.04vw;
+                left: 49vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-tab-11.png");
-                top: 54.6vw;
-                left: 86.97vw;
                 width: 9.11vw;
                 aspect-ratio: 70 / 44;
                 z-index: 1;
             }
             &--12 {
+                top: -11.85vw;
+                left: -9vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-12.png");
-                top: 50.8vw;
-                right: 61.45vw;
                 width: 9.11vw;
                 aspect-ratio: 70 / 61;
                 z-index: 1;
@@ -2025,35 +1991,10 @@
         }
 
         .c-recipe-card {
-            width: 32.16vw;
-            aspect-ratio: 247 / 134;
             margin: 0;
-            padding: 4.16vw 3.6vw 3.59vw 9.76vw;
 
             &:last-of-type {
                 margin-bottom: 0;
-            }
-
-            &__title {
-                font-size: 2.08vw;
-                margin-bottom: 2.08vw;
-            }
-            &__category {
-                font-size: 2.08vw;
-            }
-            &__img {
-                left: -12.50vw;
-                width: 21.20vw;
-            }
-            &__time {
-                left: -12.4vw;
-                gap: 0.78vw;
-                width: 10.18vw;
-                font-size: 1.69vw;
-            }
-            &__clock {
-                width: 2.74vw;
-                aspect-ratio: 21.05 / 24.06;
             }
         }
         .c-recipe-card-wrapper {
@@ -2074,16 +2015,8 @@
             aspect-ratio: 173 / 54;
             margin: 0 auto 3.90vw;
         }
-        &__hureai {
-            font-size: 2.08vw;
-            width: fit-content;
-            margin: 0 auto;
-            padding-bottom: 0;
-
-            &::after {
-                bottom: -0.5vw;
-                width: 32.81vw;
-            }
+        &__external-notice {
+            margin-right: 12vw;
         }
         &__banner {
             display: block;
@@ -2455,25 +2388,26 @@
 
             &--01 {
                 top: -8.54vw;
-                left: 15.75vw;
+                left: 13.67vw;
                 width: 11.24vw;
                 aspect-ratio: 215.89 / 231.08;
             }
             &--02 {
+                top: -2.19vw;
+                left: 41.86vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-pc-02.png");
-                left: 42.03vw;
                 width: 3.69vw;
                 aspect-ratio: 71 / 98;
             }
             &--03 {
-                top: -1.99vw;
-                right: 33.57vw;
+                top: -3.39vw;
+                left: 60.56vw;
                 width: 5.88vw;
                 aspect-ratio: 113 / 55;
             }
             &--04 {
-                top: 0;
-                right: 41.98vw;
+                top: -1.35vw;
+                left: calc(100% + 1.40vw);
                 width: 4.21vw;
                 aspect-ratio: 81 / 99;
             }
@@ -2485,47 +2419,47 @@
                 z-index: 1;
             }
             &--06 {
-                top: 13.17vw;
-                left: 13.80vw;
+                top: 6.60vw;
+                left: -10.69vw;
                 width: 4.01vw;
                 aspect-ratio: 77 / 36;
             }
             &--07 {
-                top: 4.27vw;
-                right: 21.25vw;
+                top: -1.98vw;
+                left: calc(100% + 3.81vw);
                 width: 3.90vw;
                 aspect-ratio: 75 / 66;
             }
             &--08 {
-                top: 14.11vw;
-                right: 17vw;
-                width: 2.10vw;
-                aspect-ratio: 40.32 / 47.75;
+                top: 7.59vw;
+                left: 14.45vw;
+                width: 2.86vw;
+                aspect-ratio: 55 / 59.19;
                 z-index: 1;
             }
             &--09 {
-                top: 14.4vw;
-                left: 36.3vw;
-                width: 2.00vw;
-                aspect-ratio: 38.5 / 51;
+                top: 7.29vw;
+                left: 11.93vw;
+                width: 2.90vw;
+                aspect-ratio: 55.60 / 62.10;
             }
             &--10 {
-                top: 21.70vw;
-                right: 41.98vw;
-                width: 3.49vw;
-                aspect-ratio: 49 / 33.5;
+                top: 6.44vw;
+                left: 8.88vw;
+                width: 3.68vw;
+                aspect-ratio: 70.57 / 48.08;
             }
             &--11 {
+                top: 1.05vw;
+                left: -23.31vw;
                 @include backgroundImg("#{$img-path}page/front-page/png/bg_recipe-11.png");
-                top: 27.41vw;
-                left: 22.00vw;
-                width: 4.85vw;
-                aspect-ratio: 93.12 / 33.73;
+                width: 4.95vw;
+                aspect-ratio: 95.06 / 39.53;
                 z-index: 1;
             }
             &--12 {
-                top: 25.00vw;
-                right: 26.19vw;
+                top: -1.67vw;
+                left: 23.78vw;
                 width: 4.68vw;
                 aspect-ratio: 90 / 79;
                 z-index: 1;
@@ -2923,40 +2857,14 @@
     &__recipe {
         .c-section__title {
             &--sub {
-                margin-bottom: 2.96vw;
+                margin-bottom: 0.67vw;
             }
         }
 
-        .c-recipe-card {
-            width: 14.79vw;
-            aspect-ratio: 284 / 134;
-            padding: 2.08vw 2.70vw 1.09vw 3.33vw;
-
-            &__title {
-                font-size: calc(0.93vw * var(--pc-font-scale));
-                margin-bottom: 0.52vw;
-            }
-            &__category {
-                font-size: calc(0.83vw * var(--pc-font-scale));
-            }
-            &__img {
-                left: -5.57vw;
-                width: 8.48vw;
-            }
-            &__time {
-                left: -5.51vw;
-                gap: 0.31vw;
-                width: 4.07vw;
-                font-size: calc(0.67vw * var(--pc-font-scale));
-            }
-            &__clock {
-                width: 1.09vw;
-            }
-        }
         .c-recipe-card-wrapper {
-            gap: 1.92vw 6.30vw;
+            gap: 1.52vw 6.30vw;
             width: 56.97vw;
-            margin: 0 auto 3.17vw 24.37vw;
+            margin: 0 auto 3.90vw 24.37vw;
         }
         .c-recipe-card-wrapper-link {
             &:nth-child(n + 4) {
@@ -2964,18 +2872,18 @@
             }
         }
         &__all {
-            width: 10.80vw;
-            aspect-ratio: 207.38 / 65;
-            margin: 0 auto 1.82vw 44.94vw;
+            width: 9.01vw;
+            aspect-ratio: 173 / 54;
+            margin: 0 auto 1.82vw 45.05vw;
         }
-        &__hureai {
-            font-size: calc(0.93vw * var(--pc-font-scale));
-            margin-left: 42.8vw;
-            padding-bottom: 0;
-
-            &::after {
-                width: 13.12vw;
-            }
+        &__external-notice {
+            margin: 0 18.33vw 1.04vw 24.37vw;
+        }
+        &__external-notice-mobile {
+            display: none;
+        }
+        &__external-notice-desktop {
+            display: inline;
         }
         &__banner {
             &--wrapper {
@@ -3289,6 +3197,15 @@
 
 // ノートPCでは、デスクトップ用の固定サイズを画面幅に合わせて縮小する
 @media screen and (min-width: 1024px) and (max-width: 1279px) {
+    .p-front-page__recipe__external-notice {
+        font-size: 12px;
+
+        > .c-recipe-external-icon {
+            width: 15px;
+            height: auto;
+        }
+    }
+
     .p-front-page__shop {
         .c-shop-card-list {
             width: 52.08vw;
@@ -3380,6 +3297,65 @@
 .p-front-page__news > .c-section__title,
 .p-front-page__recruit > .c-section__title {
     margin-bottom: clamp(6px, 0.52vw, 10px);
+}
+
+.p-front-page__recipe__decoration--tablet,
+.p-front-page__recipe__decoration--desktop,
+.p-front-page__recipe__leaf-mobile {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+    .p-front-page__recipe__external-notice {
+        margin-bottom: 4.8vw;
+
+        > .p-front-page__bg--recipe--07 {
+            display: none;
+        }
+    }
+
+    .p-front-page__recipe .c-recipe-card-wrapper {
+        position: relative;
+        padding-bottom: 5.7vw;
+
+        > .p-front-page__recipe__leaf-mobile {
+            display: block;
+            top: 30vw;
+            left: 69.74vw;
+        }
+
+        &:not(:has(.c-recipe-card)) > .p-front-page__recipe__leaf-mobile {
+            top: -7vw;
+        }
+
+        > .c-recipe-card-wrapper-link:nth-child(-n + 2):has(+ .c-recipe-card-wrapper-link) .c-recipe-card {
+            margin-bottom: 9.43vw;
+        }
+    }
+
+    .p-front-page__recipe__all {
+        margin-left: 29.74vw;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .p-front-page__recipe__decoration--mobile {
+        display: none;
+    }
+
+    .p-front-page__recipe__decoration--tablet {
+        display: block;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .p-front-page__recipe__decoration--mobile {
+        display: none;
+    }
+
+    .p-front-page__recipe__decoration--desktop {
+        display: block;
+    }
 }
 
 // Keep recipe links above the main element's hit area.
