@@ -45,40 +45,6 @@
         }
         .p-recipe-archive__card-link:nth-child(2n) {
             top: tab-size(-7);
-            .p-recipe-archive__card { margin-left: tab-size(105.458); }
-            .c-recipe-card__img { left: tab-size(-105.458); }
-        }
-
-        .p-recipe-archive__card {
-            box-sizing: border-box;
-            width: tab-size(240);
-            min-height: tab-size(130);
-            margin-left: tab-size(97.008);
-            padding: tab-size(35) tab-size(6) tab-size(16) tab-size(75);
-            border-radius: 0 tab-size(72) tab-size(72) 0;
-            .c-recipe-card__img {
-                top: tab-size(-6);
-                left: tab-size(-97.008);
-                width: tab-size(154.274);
-                aspect-ratio: 154.274 / 145.6267;
-                transform: none;
-            }
-            .c-recipe-card__title {
-                font-size: tab-size(16);
-                line-height: tab-size(23);
-                margin-bottom: tab-size(12.42);
-            }
-            .c-recipe-card__category {
-                font-size: tab-size(16);
-                line-height: tab-size(16);
-            }
-            .c-recipe-card__time {
-                top: tab-size(3);
-                left: tab-size(-95);
-                width: tab-size(78.192);
-                aspect-ratio: 78.192 / 32.079;
-                font-size: tab-size(13);
-            }
         }
 
         // Ending ornaments overlap the pagination area, without moving pagination.
@@ -189,40 +155,6 @@
         }
         .p-recipe-archive__card-link:nth-child(2n) {
             top: npc-size(-7);
-            .p-recipe-archive__card { margin-left: npc-size(96); }
-            .c-recipe-card__img { left: npc-size(-96); }
-        }
-
-        .p-recipe-archive__card {
-            box-sizing: border-box;
-            width: npc-size(240);
-            min-height: npc-size(130);
-            margin-left: npc-size(96);
-            padding: npc-size(35) npc-size(6) npc-size(16) npc-size(75);
-            border-radius: 0 npc-size(72) npc-size(72) 0;
-            .c-recipe-card__img {
-                top: npc-size(-6);
-                left: npc-size(-96);
-                width: npc-size(157.891);
-                aspect-ratio: 157.891 / 145.6267;
-                transform: none;
-            }
-            .c-recipe-card__title {
-                font-size: npc-size(16);
-                line-height: npc-size(23);
-                margin-bottom: npc-size(12.42);
-            }
-            .c-recipe-card__category {
-                font-size: npc-size(16);
-                line-height: npc-size(16);
-            }
-            .c-recipe-card__time {
-                top: npc-size(3);
-                left: npc-size(-95);
-                width: npc-size(78.192);
-                aspect-ratio: 78.192 / 32.079;
-                font-size: npc-size(13);
-            }
         }
 
         // Ending ornaments overlap the pagination area, without moving pagination.
@@ -762,44 +694,6 @@
             padding-bottom: calc(7.238 / 390 * 100vw);
         }
 
-        .p-recipe-archive__card {
-            width: calc(247 / 390 * 100vw);
-            min-height: calc(134 / 390 * 100vw);
-            margin-left: calc(119 / 390 * 100vw);
-            padding: calc(32 / 390 * 100vw) calc(13 / 390 * 100vw) 0 calc(75 / 390 * 100vw);
-            border-radius: 0 calc(72 / 390 * 100vw) calc(72 / 390 * 100vw) 0;
-
-            .c-recipe-card__img {
-                top: calc(-9 / 390 * 100vw);
-                left: calc(-96 / 390 * 100vw);
-                width: calc(162.89 / 390 * 100vw);
-                aspect-ratio: 162.89 / 150.238;
-                transform: none;
-            }
-
-            .c-recipe-card__time {
-                left: calc(-95 / 390 * 100vw);
-            }
-        }
-    }
-}
-
-@media screen and (min-width: 1280px) {
-    .p-recipe-archive.p-recipe-archive--results .p-recipe-archive__card {
-        width: calc(391 / 1920 * 100vw);
-        min-height: calc(150.238 / 1920 * 100vw);
-        // 391 - 171 - 9 = 211px of recipe text at the reference width.
-        padding: calc(41 / 1920 * 100vw) calc(9 / 1920 * 100vw) calc(20 / 1920 * 100vw) calc(171 / 1920 * 100vw);
-
-        .c-recipe-card__title {
-            font-size: calc(18 / 1920 * 100vw);
-            line-height: calc(30 / 1920 * 100vw);
-            margin-bottom: calc(7.42 / 1920 * 100vw);
-        }
-
-        .c-recipe-card__category {
-            font-size: calc(16 / 1920 * 100vw);
-        }
     }
 }
 
@@ -854,31 +748,6 @@
             margin-top: dpc-size(34);
         }
         .p-recipe-archive__card-link { width: auto; min-height: dpc-size(150.238); }
-        .p-recipe-archive__card {
-            box-sizing: border-box;
-            width: dpc-size(391); min-height: dpc-size(150.238);
-            padding: dpc-size(41) dpc-size(9) dpc-size(20) dpc-size(171);
-            &::before {
-                top: dpc-size(9); left: dpc-size(107);
-                width: dpc-size(284); height: dpc-size(134);
-                border-radius: 0 dpc-size(72) dpc-size(72) 0;
-            }
-            .c-recipe-card__img {
-                top: 0; left: 0; transform: none;
-                width: dpc-size(162.889); aspect-ratio: 162.889 / 150.238;
-            }
-            .c-recipe-card__title {
-                min-height: dpc-size(58);
-                font-size: dpc-size(18); line-height: dpc-size(30);
-                margin-bottom: dpc-size(7.42);
-            }
-            .c-recipe-card__category { font-size: dpc-size(16); line-height: dpc-size(16); }
-            .c-recipe-card__time {
-                top: dpc-size(9); left: dpc-size(1);
-                width: dpc-size(78.192); aspect-ratio: 78.192 / 32.079;
-                font-size: dpc-size(13);
-            }
-        }
         .p-recipe-archive__results-ending { height: 0; margin-top: 0; }
         .p-recipe-archive__pagination,
         .p-recipe-archive__results-ending + .p-recipe-archive__pagination { margin-top: dpc-size(121.762); }

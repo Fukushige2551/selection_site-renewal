@@ -76,10 +76,19 @@
     }
 
     &__card {
-        width: 63.33vw;
-        aspect-ratio: 247 / 134;
         margin-left: 32.30vw;
         margin-bottom: 9.23vw;
+    }
+
+    &__card-link:last-of-type &__card {
+        margin-bottom: 0;
+    }
+}
+
+@mixin related-card-style {
+    &__card {
+        width: 63.33vw;
+        aspect-ratio: 247 / 134;
         padding: 8.20vw 3.33vw 0 19.23vw;
         border-radius: 0 15.38vw 15.38vw 0;
         background-color: #fff;
@@ -114,9 +123,5 @@
         .c-recipe-card__clock {
             width: 5.39vw;
         }
-    }
-
-    &__card-link:last-of-type &__card {
-        margin-bottom: 0;
     }
 }

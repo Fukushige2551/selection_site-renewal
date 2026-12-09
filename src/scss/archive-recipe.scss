@@ -1,5 +1,4 @@
 @use "foundation/global" as *;
-@use "archive-recipe-results";
 @use "object/recipe-archive-card";
 
 .p-recipe-archive__external-notice {
@@ -12,6 +11,11 @@
 
     @media (max-width: 767.98px) {
         margin-top: 6.666667vw;
+
+        + .p-recipe-archive__card-list {
+            // 14px of visible gap plus the image overhang at 390px.
+            margin-top: calc(22.12 / 390 * 100vw);
+        }
     }
 
     @media (min-width: 768px) and (max-width: 1023.98px) {
@@ -47,7 +51,7 @@
     }
 }
 
-.p-recipe-archive:not(.p-recipe-archive--results) {
+.p-recipe-archive {
     .p-recipe-archive__card > .p-recipe-archive__decoration {
         display: none;
         pointer-events: none;
@@ -487,7 +491,7 @@
         background-size: 100% auto;
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decorations {
+    & .p-recipe-archive__decorations {
         position: absolute;
         inset: 0;
         z-index: 2;
@@ -495,7 +499,7 @@
         pointer-events: none;
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration {
+    & .p-recipe-archive__decoration {
         position: absolute;
         display: block;
         background-repeat: no-repeat;
@@ -503,7 +507,7 @@
         background-size: contain;
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--scale {
+    & .p-recipe-archive__decoration--scale {
         top: 1.8vw;
         left: 14.87vw;
         width: 14.1vw;
@@ -511,7 +515,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_scale.png");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cup {
+    & .p-recipe-archive__decoration--cup {
         top: 105vw;
         right: 3vw;
         width: 18vw;
@@ -519,7 +523,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_measuring-cup.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--spoon {
+    & .p-recipe-archive__decoration--spoon {
         top: 197vw;
         left: 9vw;
         width: 14.1vw;
@@ -527,7 +531,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_spoon.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--bowl {
+    & .p-recipe-archive__decoration--bowl {
         top: 233.6vw;
         right: 3.2vw;
         width: 18vw;
@@ -535,7 +539,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_bowl.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--glove {
+    & .p-recipe-archive__decoration--glove {
         top: 324vw;
         right: 4vw;
         width: 14vw;
@@ -543,7 +547,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_glove.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter {
+    & .p-recipe-archive__decoration--cutter {
         top: 364vw;
         left: 4.1vw;
         width: 38.39vw;
@@ -551,22 +555,22 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_cutter.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-medium,
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-small {
+    & .p-recipe-archive__decoration--cutter-medium,
+    & .p-recipe-archive__decoration--cutter-small {
         display: none;
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-medium {
+    & .p-recipe-archive__decoration--cutter-medium {
         aspect-ratio: 114 / 41;
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_cutter-medium.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-small {
+    & .p-recipe-archive__decoration--cutter-small {
         aspect-ratio: 34 / 31;
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_cutter-small.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--ladle {
+    & .p-recipe-archive__decoration--ladle {
         top: 453vw;
         left: 7vw;
         width: 20vw;
@@ -574,7 +578,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_ladle.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--apron {
+    & .p-recipe-archive__decoration--apron {
         top: 454.8vw;
         right: 6vw;
         width: 21.28vw;
@@ -582,7 +586,7 @@
         background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/decoration_apron.svg");
     }
 
-    &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--tools {
+    & .p-recipe-archive__decoration--tools {
         top: -6vw;
         right: 6.24vw;
         width: 29.23vw;
@@ -600,7 +604,7 @@
 }
 
 @media screen and (max-width: 767.98px) {
-    .p-recipe-archive:not(.p-recipe-archive--results) {
+    .p-recipe-archive {
         --recipe-sp-unit: calc(100vw / 390);
 
         .p-recipe-archive__heading {
@@ -858,55 +862,55 @@
         }
 
         // Offsets are relative to the card holding each decoration.
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--scale {
+        & .p-recipe-archive__decoration--scale {
             top: -21.62vw;
             left: -3.62vw;
             width: 6.4vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cup {
+        & .p-recipe-archive__decoration--cup {
             top: -16.22vw;
             left: 20.32vw;
             width: 9vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--bowl {
+        & .p-recipe-archive__decoration--bowl {
             top: 39.4vw;
             left: 23.29vw;
             width: 9vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--glove {
+        & .p-recipe-archive__decoration--glove {
             top: 16.69vw;
             left: 23.91vw;
             width: 7.42vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-medium {
+        & .p-recipe-archive__decoration--cutter-medium {
             top: 17.6vw;
             left: 20vw;
             width: 14.84vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-small {
+        & .p-recipe-archive__decoration--cutter-small {
             top: 53.8vw;
             left: 5vw;
             width: 4.42vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--ladle {
+        & .p-recipe-archive__decoration--ladle {
             top: 45.1vw;
             left: -7.8vw;
             width: 10vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--apron {
+        & .p-recipe-archive__decoration--apron {
             top: 51.6vw;
             left: 11.33vw;
             width: 9vw;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--tools {
+        & .p-recipe-archive__decoration--tools {
             top: -26.22vw;
             left: -10.66vw;
             width: 16vw;
@@ -937,61 +941,8 @@
             min-width: 0;
         }
 
-        &:not(.p-recipe-archive--results) &__card {
+        &__card {
             margin: 0 0 0 12.63vw;
-        }
-
-        &--results &__card {
-            width: 31.25vw;
-            aspect-ratio: 240 / 130;
-            margin: 0 0 0 12.63vw;
-            padding: 4.55vw 1.69vw 2.08vw 9.77vw;
-            border-radius: 0 9.38vw 9.38vw 0;
-            background-color: #fff;
-        }
-
-        &--results &__card-link:last-of-type &__card {
-            margin-bottom: 0;
-        }
-
-        &--results &__card-link:nth-child(2n) {
-            position: relative;
-            top: -0.8vw;
-        }
-
-        &--results .c-recipe-card__title {
-            margin: 0 0 1.75vw;
-            font-size: 2.08vw;
-            line-height: 1.44;
-            letter-spacing: 0;
-        }
-
-        &--results .c-recipe-card__category {
-            margin: 0;
-            font-size: 2.08vw;
-            line-height: 1;
-            letter-spacing: 0;
-        }
-
-        &--results .c-recipe-card__img {
-            left: -12.63vw;
-            width: 20.09vw;
-            aspect-ratio: 154.27 / 145.63;
-        }
-
-        &--results .c-recipe-card__time {
-            top: 1.17vw;
-            left: -12.37vw;
-            gap: 1.01vw;
-            width: 10.18vw;
-            aspect-ratio: 78.19 / 32.08;
-            font-size: 1.69vw;
-            line-height: 1;
-            border-radius: 2.08vw;
-        }
-
-        &--results .c-recipe-card__clock {
-            width: 2.68vw;
         }
 
         &__pagination {
@@ -1039,7 +990,7 @@
 }
 
 @media screen and (min-width: 768px) and (max-width: 1023.98px) {
-    .p-recipe-archive:not(.p-recipe-archive--results) .p-recipe-archive__list {
+    .p-recipe-archive .p-recipe-archive__list {
         background: none;
         isolation: isolate;
 
@@ -1174,32 +1125,32 @@
             background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/bg_recipe-list-laptop.svg");
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--scale {
+        & .p-recipe-archive__decoration--scale {
             top: calc(-140.25 / 1024 * 100vw);
             left: calc(110.16 / 1024 * 100vw);
             width: calc(49.5 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cup {
+        & .p-recipe-archive__decoration--cup {
             top: calc(49.04 / 1024 * 100vw);
             left: calc(140.86 / 1024 * 100vw);
             width: calc(66.74 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--bowl {
+        & .p-recipe-archive__decoration--bowl {
             top: calc(62.51 / 1024 * 100vw);
             left: calc(180.24 / 1024 * 100vw);
             width: calc(59 / 1024 * 100vw);
             aspect-ratio: 59 / 58;
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--glove {
+        & .p-recipe-archive__decoration--glove {
             top: calc(55.75 / 1024 * 100vw);
             left: calc(-134.84 / 1024 * 100vw);
             width: calc(51.3 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-medium {
+        & .p-recipe-archive__decoration--cutter-medium {
             top: calc(64.4 / 1024 * 100vw);
             left: calc(-155.73 / 1024 * 100vw);
             width: calc(61.2 / 1024 * 100vw);
@@ -1220,19 +1171,19 @@
             }
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--ladle {
+        & .p-recipe-archive__decoration--ladle {
             top: calc(106.03 / 1024 * 100vw);
             left: calc(-13.84 / 1024 * 100vw);
             width: calc(69.47 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--apron {
+        & .p-recipe-archive__decoration--apron {
             top: calc(99.03 / 1024 * 100vw);
             left: calc(16.24 / 1024 * 100vw);
             width: calc(62.17 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--tools {
+        & .p-recipe-archive__decoration--tools {
             top: calc(-151.66 / 1024 * 100vw);
             left: calc(102.1 / 1024 * 100vw);
             width: calc(102.27 / 1024 * 100vw);
@@ -1255,17 +1206,17 @@
             padding: 0;
         }
 
-        &:not(.p-recipe-archive--results) &__card-list {
+        &__card-list {
             grid-template-columns: repeat(3, 20.36vw);
             gap: 1.09vw 0.73vw;
             width: fit-content;
         }
 
-        &:not(.p-recipe-archive--results) &__card-link {
+        &__card-link {
             min-height: calc(80.08 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) &__pagination {
+        &__pagination {
             gap: calc(11.44 / 1024 * 100vw);
             margin-top: calc(47.23 / 1024 * 100vw);
             margin-bottom: calc(23.94 / 1024 * 100vw);
@@ -1285,11 +1236,11 @@
             }
         }
 
-        &:not(.p-recipe-archive--results) &__source {
+        &__source {
             font-size: calc(12.32 / 1024 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) &__source-logo {
+        &__source-logo {
             width: calc(60.72 / 1024 * 100vw);
         }
 
@@ -1307,57 +1258,8 @@
             top: auto;
         }
 
-        &:not(.p-recipe-archive--results) &__card {
+        &__card {
             margin: 0 0 0 5.57vw;
-        }
-
-        &--results &__card {
-            width: 23.44vw;
-            aspect-ratio: 240 / 130;
-            margin: 0 0 0 9.38vw;
-            padding: 3.42vw 2vw 1.56vw 7.32vw;
-            border-radius: 0 7.03vw 7.03vw 0;
-            background-color: #fff;
-        }
-
-        &--results &__card-link:last-of-type &__card {
-            margin-bottom: 0;
-        }
-
-        &--results .c-recipe-card__title {
-            margin: 0 0 1.27vw;
-            font-size: 1.56vw;
-            line-height: 1.44;
-            letter-spacing: 0;
-        }
-
-        &--results .c-recipe-card__category {
-            margin: 0;
-            font-size: 1.56vw;
-            line-height: 1;
-            letter-spacing: 0;
-        }
-
-        &--results .c-recipe-card__img {
-            left: -9.38vw;
-            width: 15.42vw;
-            aspect-ratio: 157.89 / 145.63;
-            object-fit: cover;
-        }
-
-        &--results .c-recipe-card__time {
-            top: 0.88vw;
-            left: -9.28vw;
-            gap: 0.76vw;
-            width: 7.64vw;
-            aspect-ratio: 78.19 / 32.08;
-            font-size: 1.27vw;
-            line-height: 1;
-            border-radius: 1.56vw;
-        }
-
-        &--results .c-recipe-card__clock {
-            width: 2.06vw;
         }
 
         &__pagination {
@@ -1921,31 +1823,31 @@
         }
 
         // Figma offsets use the top-left of the card photo as the origin.
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--scale {
+        & .p-recipe-archive__decoration--scale {
             top: calc(50% - 3.91vw + -138 / 1920 * 100vw);
             left: calc(9 / 1920 * 100vw - 5.57vw);
             width: calc(55 / 1920 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cup {
+        & .p-recipe-archive__decoration--cup {
             top: calc(50% - 3.91vw + 114 / 1920 * 100vw);
             left: calc(354 / 1920 * 100vw - 5.57vw);
             width: calc(74.15 / 1920 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--bowl {
+        & .p-recipe-archive__decoration--bowl {
             top: calc(50% - 3.91vw + -10 / 1920 * 100vw);
             left: calc(472 / 1920 * 100vw - 5.57vw);
             width: calc(76 / 1920 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--glove {
+        & .p-recipe-archive__decoration--glove {
             top: calc(50% - 3.91vw + 92 / 1920 * 100vw);
             left: calc(-107 / 1920 * 100vw - 5.57vw);
             width: calc(57 / 1920 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--cutter-medium {
+        & .p-recipe-archive__decoration--cutter-medium {
             top: calc(50% - 3.91vw + 94 / 1920 * 100vw);
             left: calc(-133 / 1920 * 100vw - 5.57vw);
             width: calc(76 / 1920 * 100vw);
@@ -1967,19 +1869,19 @@
             }
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--ladle {
+        & .p-recipe-archive__decoration--ladle {
             top: calc(50% - 3.91vw + 195 / 1920 * 100vw);
             left: calc(127 / 1920 * 100vw - 5.57vw);
             width: calc(87.82 / 1920 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--apron {
+        & .p-recipe-archive__decoration--apron {
             top: calc(50% - 3.91vw + 171 / 1920 * 100vw);
             left: calc(107 / 1920 * 100vw - 5.57vw);
             width: calc(82.76 / 1920 * 100vw);
         }
 
-        &:not(.p-recipe-archive--results) .p-recipe-archive__decoration--tools {
+        & .p-recipe-archive__decoration--tools {
             top: calc(50% - 3.91vw + -162.29 / 1920 * 100vw);
             left: calc(284.41 / 1920 * 100vw - 5.57vw);
             width: calc(103.24 / 1920 * 100vw);
@@ -2015,73 +1917,8 @@
             width: 20.36vw;
         }
 
-        &:not(.p-recipe-archive--results) &__card {
+        &__card {
             margin: 0 0 0 5.57vw;
-        }
-
-        &--results &__card {
-            position: relative;
-            width: 20.36vw;
-            aspect-ratio: 391 / 150.24;
-            margin: 0;
-            padding: 1.66vw 2.39vw 1.07vw 8.91vw;
-            background-color: transparent;
-            border-radius: 0;
-
-            &::before {
-                content: "";
-                position: absolute;
-                top: 0.47vw;
-                left: 5.57vw;
-                z-index: 0;
-                width: 14.79vw;
-                height: 6.98vw;
-                background-color: #fff;
-                border-radius: 0 3.75vw 3.75vw 0;
-            }
-
-            .c-recipe-card__title {
-                position: relative;
-                z-index: 1;
-                margin: 0 0 0.58vw;
-                color: #222;
-                font-size: 0.94vw;
-                line-height: 1.67;
-                letter-spacing: 0.05em;
-            }
-
-            .c-recipe-card__category {
-                position: relative;
-                z-index: 1;
-                margin: 0;
-                font-size: 0.83vw;
-                line-height: 1;
-                letter-spacing: 0;
-            }
-
-            .c-recipe-card__img {
-                z-index: 1;
-                left: 0;
-                width: 8.48vw;
-                aspect-ratio: 162.89 / 150.24;
-                object-fit: cover;
-            }
-
-            .c-recipe-card__time {
-                z-index: 2;
-                top: 0.47vw;
-                left: 0.05vw;
-                gap: 0.31vw;
-                width: 4.07vw;
-                aspect-ratio: 78.19 / 32.08;
-                font-size: 0.68vw;
-                line-height: 1;
-                border-radius: 0.83vw;
-            }
-
-            .c-recipe-card__clock {
-                width: 1.1vw;
-            }
         }
 
         &__pagination {
@@ -2131,4 +1968,9 @@
     .l-footer {
         margin-top: -19.8vw;
     }
+}
+
+.p-recipe-archive__desktop-search-card:disabled {
+    cursor: default;
+    opacity: 1;
 }

@@ -2,7 +2,7 @@ import '../scss/archive-recipe.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
     const mobileViewport = window.matchMedia('(max-width: 767px)');
-    const results = document.querySelector('.p-recipe-archive--results');
+    const results = document.querySelector('.p-recipe-archive[data-recipe-page-size]');
     const syncResultPageSize = () => {
         if (!results) return;
         const size = mobileViewport.matches ? 10 : 12;
@@ -21,22 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('form.p-recipe-archive__search').forEach(form => {
         form.addEventListener('submit', event => {
             const input = form.querySelector('.p-recipe-archive__name-input');
-            if (input && !input.disabled && event.submitter?.name !== 'recipe_search') {
-                if (!input.value.trim()) {
-                    event.preventDefault();
-                    input.focus();
-                    return;
-                }
-                let search = form.querySelector('input[name="recipe_search"]');
-                if (!search) {
-                    search = document.createElement('input');
-                    search.type = 'hidden';
-                    search.name = 'recipe_search';
-                    form.append(search);
-                }
-                search.value = input.value.trim();
-            } else {
-                form.querySelector('input[name="recipe_search"]')?.remove();
+            if (event.submitter?.classList.contains('p-recipe-archive__name-submit') && !input.value.trim()) {
+                event.preventDefault();
+                input.focus();
+                return;
             }
             let field = form.querySelector('[name="recipe_view"]');
             if (!field) {

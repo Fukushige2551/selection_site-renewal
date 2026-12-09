@@ -117,6 +117,7 @@
     }
 
     @include recipe-archive-card.list-card-base;
+    @include recipe-archive-card.related-card-style;
 }
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {

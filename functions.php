@@ -2320,6 +2320,7 @@ function foods_register_recipe_taxonomies() {
             'menu_name' => 'メイン食材',
         ],
         'hierarchical' => false,
+        'meta_box_cb' => 'foods_render_recipe_main_ingredient_meta_box',
         'rewrite' => [
             'slug' => 'recipe-main-ingredient',
         ],
@@ -2349,6 +2350,34 @@ function foods_register_recipe_taxonomies() {
 }
 add_action('init', 'foods_register_recipe_taxonomies');
 
+function foods_render_recipe_main_ingredient_meta_box($post) {
+    $taxonomy = 'recipe_main_ingredient';
+    $terms = wp_get_object_terms($post->ID, $taxonomy, ['fields' => 'names']);
+    if (is_wp_error($terms)) {
+        return;
+    }
+
+    $options = wp_list_pluck(foods_get_recipe_default_terms()[$taxonomy], 'name');
+    $current = implode(',', $terms);
+    ?>
+    <label class="screen-reader-text" for="foods-recipe-main-ingredient">メイン食材</label>
+    <select id="foods-recipe-main-ingredient" name="tax_input[recipe_main_ingredient]">
+        <option value="">選択してください</option>
+        <?php if ($current !== '' && !in_array($current, $options, true)) : ?>
+            <option value="<?php echo esc_attr($current); ?>" selected><?php echo esc_html($current); ?></option>
+        <?php endif; ?>
+        <?php foreach ($options as $option) : ?>
+            <option value="<?php echo esc_attr($option); ?>" <?php selected($current, $option); ?>><?php echo esc_html($option); ?></option>
+        <?php endforeach; ?>
+    </select>
+    <?php
+}
+
+function foods_get_recipe_card_keywords($post_id) {
+    $keywords = get_the_terms($post_id, 'recipe_tag');
+    return is_array($keywords) ? implode('・', wp_list_pluck($keywords, 'name')) : '';
+}
+
 function foods_get_recipe_default_terms() {
     return [
         'recipe_category' => [
@@ -2359,13 +2388,12 @@ function foods_get_recipe_default_terms() {
             ['name' => 'その他', 'slug' => 'other'],
         ],
         'recipe_main_ingredient' => [
-            ['name' => '鶏肉', 'slug' => 'chicken'],
-            ['name' => '豚肉', 'slug' => 'pork'],
-            ['name' => '鮭', 'slug' => 'salmon'],
-            ['name' => '豆腐', 'slug' => 'tofu'],
-            ['name' => 'トマト', 'slug' => 'tomato'],
-            ['name' => '麺', 'slug' => 'noodles'],
-            ['name' => 'ご飯', 'slug' => 'rice'],
+            ['name' => '野菜', 'slug' => 'vegetable'],
+            ['name' => 'お肉', 'slug' => 'meat'],
+            ['name' => 'お魚', 'slug' => 'fish'],
+            ['name' => '麺・ごはん', 'slug' => 'noodle-rice'],
+            ['name' => '乳製品', 'slug' => 'dairy'],
+            ['name' => '大豆・豆腐', 'slug' => 'soy'],
         ],
         'recipe_tag' => [
             ['name' => '時短', 'slug' => 'quick'],
