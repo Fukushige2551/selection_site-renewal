@@ -1,6 +1,26 @@
 @use "foundation/global" as *;
 @use "object/recipe-archive-card";
 
+.p-recipe-archive__empty {
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+    line-height: 2;
+    overflow-wrap: anywhere;
+
+    p {
+        font-size: clamp(16px, 1.25vw, 20px);
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 1rem;
+        color: #00856b;
+        font-size: clamp(14px, 1vw, 16px);
+        text-decoration: underline;
+    }
+}
+
 .p-recipe-archive__external-notice {
     margin: clamp(10px, 1.04vw, 20px) auto 0;
     width: 92%;

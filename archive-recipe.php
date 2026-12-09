@@ -424,16 +424,16 @@ get_header();
                 <span class="p-recipe-archive__decoration p-recipe-archive__decoration--tools"></span>
             </div>
             <h2 id="recipe-list-title" class="p-recipe-archive__list-title">新着レシピ</h2>
-            <p class="c-recipe-external-notice p-recipe-archive__external-notice">
-                <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
-                <span>ふれあい交差点レシピに移動します</span>
-            </p>
             <?php if (empty($recipe_items)) : ?>
                 <div class="p-recipe-archive__empty">
                     <p>「<?php echo esc_html($recipe_search); ?>」に一致するレシピは見つかりませんでした。</p>
                     <a href="<?php echo esc_url($recipe_archive_url); ?>">レシピトップへ戻る</a>
                 </div>
             <?php else : ?>
+            <p class="c-recipe-external-notice p-recipe-archive__external-notice">
+                <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
+                <span>ふれあい交差点レシピに移動します</span>
+            </p>
             <?php
             $recipe_sp_card_decorations = [
                 1 => ['cup'],

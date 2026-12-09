@@ -44,7 +44,7 @@ foreach (range(0, 12) as $count) {
     $search = render_recipe_list($template, $count, true);
     check(substr_count($search, 'c-recipe-card-wrapper-link p-recipe-archive__card-link') === $count, 'Card count changed: ' . $count);
     check(strpos($search, '<script>') === false && strpos($search, '<Test>') === false, 'Unescaped dynamic content');
-    check(strpos($search, 'p-recipe-archive__external-notice') !== false, 'External notice missing');
+    check((strpos($search, 'p-recipe-archive__external-notice') !== false) === ($count > 0), 'External notice must appear only when cards are present');
     check(strpos($search, 'p-recipe-archive__source') !== false, 'Source missing');
     check(strpos($search, 'p-recipe-archive__results-') === false, 'Results-only markup remains');
     if ($count === 0) {
