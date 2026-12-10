@@ -52,7 +52,10 @@ foreach (range(0, 12) as $count) {
         continue;
     }
     $archive = render_recipe_list($template, $count, false);
-    check($search === $archive, 'Archive and result markup differ: ' . $count);
+    $result_heading = '<h1 id="recipe-list-title" class="p-recipe-archive__list-title">検索結果</h1>';
+    $archive_heading = '<h2 id="recipe-list-title" class="p-recipe-archive__list-title">新着レシピ</h2>';
+    check(strpos($search, $result_heading) !== false, 'Result heading missing');
+    check(str_replace($result_heading, $archive_heading, $search) === $archive, 'Archive and result list markup differ: ' . $count);
     check(substr_count($search, 'c-recipe-card__external-info') === $count, 'Shared card content missing');
     if ($count === 12) {
         check(strpos($search, 'recipe_search=test&amp;recipe_page=2') !== false, 'Pagination lost search query');

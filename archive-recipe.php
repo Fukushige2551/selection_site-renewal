@@ -296,126 +296,141 @@ get_header();
     </nav>
 <?php echo foods_schema_breadcrumb_html(ob_get_clean()); ?>
 
-    <div class="p-recipe-archive__heading">
-        <h1 class="p-recipe-archive__title c-section__title">レシピ</h1>
-        <p class="p-recipe-archive__title-en c-section__title--sub"><span class="p-recipe-archive__title-en-original">RECIPE</span><span class="p-recipe-archive__title-en-responsive">Recipe</span></p>
-    </div>
-
-    <form class="p-recipe-archive__search" aria-label="レシピ検索" action="<?php echo esc_url($recipe_archive_url); ?>" method="get">
-        <?php if (!get_option('permalink_structure')) : ?>
-            <input type="hidden" name="post_type" value="recipe">
-        <?php endif; ?>
-        <div class="p-recipe-archive__search-tabs" role="tablist" aria-label="検索方法">
-            <button id="recipe-tab-ingredient" class="p-recipe-archive__search-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="recipe-search-panel" data-recipe-search-tab="ingredient">
-                食材から探す
-            </button>
-            <button id="recipe-tab-name" class="p-recipe-archive__search-tab" type="button" role="tab" aria-selected="false" aria-controls="recipe-name-panel" tabindex="-1" data-recipe-search-tab="name">
-                料理名から探す
-            </button>
+    <?php if (!$recipe_is_search) : ?>
+        <div class="p-recipe-archive__heading">
+            <h1 class="p-recipe-archive__title c-section__title">レシピ</h1>
+            <p class="p-recipe-archive__title-en c-section__title--sub"><span class="p-recipe-archive__title-en-original">RECIPE</span><span class="p-recipe-archive__title-en-responsive">Recipe</span></p>
         </div>
 
-        <div id="recipe-search-panel" class="p-recipe-archive__ingredient-panel" role="tabpanel" aria-labelledby="recipe-tab-ingredient">
-            <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="野菜" data-recipe-category="vegetable">野菜</button>
-            <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="お肉" data-recipe-category="meat">お肉</button>
-            <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="お魚" data-recipe-category="fish">お魚</button>
-            <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="麺・ごはん" data-recipe-category="noodle-rice">麺・ご飯</button>
-            <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="乳製品">乳製品</button>
-            <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="大豆・豆腐">大豆・豆腐</button>
-        </div>
+        <form class="p-recipe-archive__search" aria-label="レシピ検索" action="<?php echo esc_url($recipe_archive_url); ?>" method="get">
+            <?php if (!get_option('permalink_structure')) : ?>
+                <input type="hidden" name="post_type" value="recipe">
+            <?php endif; ?>
+            <div class="p-recipe-archive__search-tabs" role="tablist" aria-label="検索方法">
+                <button id="recipe-tab-ingredient" class="p-recipe-archive__search-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="recipe-search-panel" data-recipe-search-tab="ingredient">
+                    食材から探す
+                </button>
+                <button id="recipe-tab-name" class="p-recipe-archive__search-tab" type="button" role="tab" aria-selected="false" aria-controls="recipe-name-panel" tabindex="-1" data-recipe-search-tab="name">
+                    料理から探す
+                </button>
+            </div>
 
-        <div class="p-recipe-archive__desktop-search" aria-label="レシピ検索">
-            <section class="p-recipe-archive__desktop-search-group" aria-labelledby="recipe-desktop-ingredient-title">
-                <h2><button id="recipe-desktop-ingredient-title" class="p-recipe-archive__desktop-search-title" type="button" data-recipe-search-tab="ingredient" aria-pressed="true">食材から探す</button></h2>
-                <div class="p-recipe-archive__desktop-search-grid">
-                    <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="野菜" data-recipe-category="vegetable">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-vegetable.png'); ?>" alt="" loading="lazy">
-                        <span>野菜</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="お肉" data-recipe-category="meat">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-meat.png'); ?>" alt="" loading="lazy">
-                        <span>お肉</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="お魚" data-recipe-category="fish">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-fish.png'); ?>" alt="" loading="lazy">
-                        <span>お魚</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="麺・ごはん" data-recipe-category="noodle-rice">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-rice.png'); ?>" alt="" loading="lazy">
-                        <span>麺・ご飯</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="乳製品" data-recipe-category="dairy">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-dairy.png'); ?>" alt="" loading="lazy">
-                        <span>乳製品</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="大豆・豆腐" data-recipe-category="soy">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-soy.png'); ?>" alt="" loading="lazy">
-                        <span>大豆・豆腐</span>
-                    </button>
+            <div id="recipe-search-panel" class="p-recipe-archive__ingredient-panel" role="tabpanel" aria-labelledby="recipe-tab-ingredient">
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="野菜" data-recipe-category="vegetable">野菜</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="お肉" data-recipe-category="meat">お肉</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="お魚" data-recipe-category="fish">お魚</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="麺・ごはん" data-recipe-category="noodle-rice">麺・ご飯</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="乳製品">乳製品</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_ingredient" value="大豆・豆腐">大豆・豆腐</button>
+            </div>
+
+            <div id="recipe-name-panel" class="p-recipe-archive__ingredient-panel p-recipe-archive__genre-panel" role="tabpanel" aria-labelledby="recipe-tab-name" hidden>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_genre" value="麺・ご飯">麺・ご飯</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_genre" value="肉料理">肉料理</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_genre" value="魚料理">魚料理</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_genre" value="卵料理">卵料理</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_genre" value="スープ・汁物">スープ・汁物</button>
+                <button class="p-recipe-archive__ingredient-button" type="submit" name="recipe_genre" value="鍋">鍋</button>
+            </div>
+
+            <div class="p-recipe-archive__desktop-search" aria-label="レシピ検索">
+                <section class="p-recipe-archive__desktop-search-group" aria-labelledby="recipe-desktop-ingredient-title">
+                    <h2 id="recipe-desktop-ingredient-title" class="p-recipe-archive__desktop-search-title">食材から探す</h2>
+                    <div class="p-recipe-archive__desktop-search-grid">
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="野菜" data-recipe-category="vegetable">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-vegetable.png'); ?>" alt="" loading="lazy">
+                            <span>野菜</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="お肉" data-recipe-category="meat">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-meat.png'); ?>" alt="" loading="lazy">
+                            <span>お肉</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="お魚" data-recipe-category="fish">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-fish.png'); ?>" alt="" loading="lazy">
+                            <span>お魚</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="麺・ごはん" data-recipe-category="noodle-rice">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-rice.png'); ?>" alt="" loading="lazy">
+                            <span>麺・ご飯</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="乳製品" data-recipe-category="dairy">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-dairy.png'); ?>" alt="" loading="lazy">
+                            <span>乳製品</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_ingredient" value="大豆・豆腐" data-recipe-category="soy">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-ingredient-soy.png'); ?>" alt="" loading="lazy">
+                            <span>大豆・豆腐</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="p-recipe-archive__desktop-search-group" aria-labelledby="recipe-desktop-name-title">
+                    <h2 id="recipe-desktop-name-title" class="p-recipe-archive__desktop-search-title">料理から探す</h2>
+                    <div class="p-recipe-archive__desktop-search-grid">
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_genre" value="麺・ご飯">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-rice.png'); ?>" alt="" loading="lazy">
+                            <span>麺・ご飯</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_genre" value="肉料理">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-meat.png'); ?>" alt="" loading="lazy">
+                            <span>肉料理</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_genre" value="魚料理">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-fish.png'); ?>" alt="" loading="lazy">
+                            <span>魚料理</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_genre" value="卵料理">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-egg.png'); ?>" alt="" loading="lazy">
+                            <span>卵料理</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_genre" value="スープ・汁物">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-soup.png'); ?>" alt="" loading="lazy">
+                            <span>スープ・汁物</span>
+                        </button>
+                        <button class="p-recipe-archive__desktop-search-card" type="submit" name="recipe_genre" value="鍋">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-pot.png'); ?>" alt="" loading="lazy">
+                            <span>鍋</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+            <section class="p-recipe-archive__keyword" aria-labelledby="recipe-archive-keyword-title">
+                <h2 id="recipe-archive-keyword-title" class="p-recipe-archive__keyword-title">
+                    <span class="p-recipe-archive__keyword-title-text">キーワード</span>
+                </h2>
+                <div class="p-recipe-archive__keyword-list" aria-label="キーワード一覧">
+                    <?php
+                    $recipe_keywords = get_terms([
+                        'taxonomy' => 'recipe_tag',
+                        'hide_empty' => true,
+                        'fields' => 'names',
+                        'orderby' => 'name',
+                        'order' => 'ASC',
+                    ]);
+                    if (is_wp_error($recipe_keywords)) {
+                        $recipe_keywords = [];
+                    }
+
+                    foreach ($recipe_keywords as $recipe_keyword) :
+                        ?>
+                        <button class="p-recipe-archive__keyword-button" type="submit" name="recipe_keyword" value="<?php echo esc_attr($recipe_keyword); ?>">
+                            #<?php echo esc_html($recipe_keyword); ?>
+                        </button>
+                    <?php endforeach; ?>
                 </div>
             </section>
-            <section class="p-recipe-archive__desktop-search-group" aria-labelledby="recipe-desktop-name-title">
-                <h2><button id="recipe-desktop-name-title" class="p-recipe-archive__desktop-search-title" type="button" data-recipe-search-tab="name" aria-pressed="false">料理名から探す</button></h2>
-                <div class="p-recipe-archive__desktop-search-grid">
-                    <button class="p-recipe-archive__desktop-search-card" type="button" disabled>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-rice.png'); ?>" alt="" loading="lazy">
-                        <span>麺・ご飯</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="button" disabled>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-meat.png'); ?>" alt="" loading="lazy">
-                        <span>肉料理</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="button" disabled>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-fish.png'); ?>" alt="" loading="lazy">
-                        <span>魚料理</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="button" disabled>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-egg.png'); ?>" alt="" loading="lazy">
-                        <span>卵料理</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="button" disabled>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-soup.png'); ?>" alt="" loading="lazy">
-                        <span>スープ・汁物</span>
-                    </button>
-                    <button class="p-recipe-archive__desktop-search-card" type="button" disabled>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/search-name-pot.png'); ?>" alt="" loading="lazy">
-                        <span>鍋</span>
-                    </button>
-                </div>
-            </section>
-        </div>
-        <div id="recipe-name-panel" class="p-recipe-archive__name-panel" role="tabpanel" aria-labelledby="recipe-tab-name" hidden>
+        </form>
+
+        <form class="p-recipe-archive__keyword p-recipe-archive__free-search" aria-labelledby="recipe-free-search-title" action="<?php echo esc_url($recipe_archive_url); ?>" method="get">
+            <?php if (!get_option('permalink_structure')) : ?>
+                <input type="hidden" name="post_type" value="recipe">
+            <?php endif; ?>
+            <h2 id="recipe-free-search-title" class="p-recipe-archive__keyword-title">フリーワード</h2>
             <div class="p-recipe-archive__name-field">
-                <input class="p-recipe-archive__name-input" type="search" name="recipe_search" aria-label="料理名" placeholder="料理名を入力" disabled>
-                <button class="p-recipe-archive__name-submit" type="submit" disabled>検索</button>
+                <input class="p-recipe-archive__name-input" type="search" name="recipe_search" aria-label="フリーワード" placeholder="食材・料理・カテゴリー・キーワードから検索" data-mobile-placeholder="フリーワードから検索" required>
+                <button class="p-recipe-archive__name-submit" type="submit">検索</button>
             </div>
-            <p class="p-recipe-archive__name-help">料理名を入力して検索できます</p>
-        </div>
-        <section class="p-recipe-archive__keyword" aria-labelledby="recipe-archive-keyword-title">
-            <h2 id="recipe-archive-keyword-title" class="p-recipe-archive__keyword-title">
-                <span class="p-recipe-archive__keyword-title-text">キーワード</span>
-            </h2>
-            <div class="p-recipe-archive__keyword-list" aria-label="キーワード一覧">
-                <?php
-                $recipe_keywords = get_terms([
-                    'taxonomy' => 'recipe_tag',
-                    'hide_empty' => true,
-                    'fields' => 'names',
-                    'orderby' => 'name',
-                    'order' => 'ASC',
-                ]);
-                if (is_wp_error($recipe_keywords)) {
-                    $recipe_keywords = [];
-                }
-
-                foreach ($recipe_keywords as $recipe_keyword) :
-                    ?>
-                    <button class="p-recipe-archive__keyword-button" type="submit" name="recipe_keyword" value="<?php echo esc_attr($recipe_keyword); ?>">
-                        #<?php echo esc_html($recipe_keyword); ?>
-                    </button>
-                <?php endforeach; ?>
-            </div>
-        </section>
-    </form>
+        </form>
+    <?php endif; ?>
 
     <?php if ($recipe_is_search || !empty($recipe_items)) : ?>
         <section class="p-recipe-archive__list" aria-labelledby="recipe-list-title">
@@ -423,7 +438,11 @@ get_header();
                 <span class="p-recipe-archive__decoration p-recipe-archive__decoration--scale"></span>
                 <span class="p-recipe-archive__decoration p-recipe-archive__decoration--tools"></span>
             </div>
-            <h2 id="recipe-list-title" class="p-recipe-archive__list-title">新着レシピ</h2>
+            <?php if ($recipe_is_search) : ?>
+                <h1 id="recipe-list-title" class="p-recipe-archive__list-title">検索結果</h1>
+            <?php else : ?>
+                <h2 id="recipe-list-title" class="p-recipe-archive__list-title">新着レシピ</h2>
+            <?php endif; ?>
             <?php if (empty($recipe_items)) : ?>
                 <div class="p-recipe-archive__empty">
                     <p>「<?php echo esc_html($recipe_search); ?>」に一致するレシピは見つかりませんでした。</p>
@@ -526,6 +545,8 @@ get_header();
                         <a class="c-archive-pagination__next" href="<?php echo esc_url($recipe_page_url($recipe_paged + 1)); ?>" aria-label="次のページ"></a>
                     <?php endif; ?>
                 </nav>
+            <?php elseif (!empty($recipe_items)) : ?>
+                <div class="p-recipe-archive__pagination" aria-hidden="true"></div>
             <?php endif; ?>
             <div class="p-recipe-archive__source">
                 <span class="p-recipe-archive__source-label">【出典】</span>

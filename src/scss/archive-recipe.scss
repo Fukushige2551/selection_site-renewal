@@ -158,8 +158,22 @@
     white-space: nowrap;
 }
 
-.p-recipe-archive__card-list + .p-recipe-archive__source {
-    margin-top: clamp(20px, 2.55vw, 49px);
+.p-recipe-archive__pagination {
+    // Reserve the same vertical space when all cards fit on one page.
+    --recipe-page-item-height: 11.28vw;
+    min-height: var(--recipe-page-item-height);
+
+    @media (min-width: 768px) {
+        --recipe-page-item-height: 5.6vw;
+    }
+
+    @media (min-width: 1024px) {
+        --recipe-page-item-height: 4.2vw;
+    }
+
+    @media (min-width: 1280px) {
+        --recipe-page-item-height: 2.24vw;
+    }
 }
 
 .p-recipe-archive__source-brand {
@@ -174,40 +188,150 @@
     font-size: 0.86em;
 }
 
-.p-recipe-archive__name-panel[hidden],
-.p-recipe-archive__ingredient-panel[hidden] { display: none !important; }
+.p-recipe-archive__ingredient-panel[hidden] {
+    display: none !important;
+}
 
-.p-recipe-archive__name-panel {
+.p-recipe-archive__search-tab:not(.is-active) {
+    opacity: 0.5;
+}
+
+.p-recipe-archive__keyword {
+    --recipe-search-width: min(85.9vw, 526px);
+    --recipe-search-divider: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/keyword-divider-sp.svg");
+    width: var(--recipe-search-width);
+    margin: 32px auto 0;
+
+    @media (min-width: 768px) {
+        --recipe-search-width: calc(526 / 768 * 100vw);
+        --recipe-search-divider: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/keyword-divider-responsive.svg");
+        margin-top: 28px;
+    }
+
+    @media (min-width: 1024px) {
+        --recipe-search-width: calc(526 / 1024 * 100vw);
+    }
+
+    @media (min-width: 1280px) {
+        --recipe-search-width: calc(1003 / 1920 * 100vw);
+        --recipe-search-divider: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/keyword-divider-desktop.svg");
+        margin-top: calc(45 / 1920 * 100vw);
+    }
+}
+
+.p-recipe-archive__keyword-title {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    min-height: 38.72vw;
-    background: #eaf9ff;
+    gap: 8px;
+    min-height: 29px;
+    margin: 0;
+    color: #000;
+    font: 900 20px / 29px $font-family-ZenKaku;
+    letter-spacing: 0.15em;
+
+    &::before {
+        content: "";
+        flex: 0 0 24px;
+        height: 26px;
+        background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-tag.svg") center no-repeat;
+    }
 }
+
+.p-recipe-archive__keyword-title-text::after {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 8px;
+    margin-left: 7px;
+    vertical-align: middle;
+    background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-arrow.svg") center no-repeat;
+
+    @media (min-width: 1280px) {
+        display: none;
+    }
+}
+
+.p-recipe-archive__keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 5px;
+    margin-top: 10px;
+    padding: 11px 15px 0;
+    background: var(--recipe-search-divider) top center / 100% 1px no-repeat;
+
+    @media (min-width: 768px) {
+        padding-inline: 0;
+    }
+
+    @media (min-width: 1280px) {
+        margin-top: 14px;
+        padding-top: 18px;
+    }
+}
+
+.p-recipe-archive__keyword-button {
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font: 400 14px / 30px $font-family-ZenKaku;
+    letter-spacing: 0.05em;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.p-recipe-archive__free-search {
+    margin-top: 34px;
+
+    .p-recipe-archive__keyword-title::before {
+        height: 24px;
+        background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-balloon-desktop.svg");
+    }
+
+    @media (min-width: 768px) {
+        margin-top: 12px;
+    }
+
+    @media (min-width: 1280px) {
+        margin-top: calc(62 / 1920 * 100vw);
+    }
+}
+
 .p-recipe-archive__name-field {
     display: flex;
-    align-items: stretch;
-    width: 85.9vw;
     height: 52px;
     box-sizing: border-box;
+    margin-top: 19px;
     overflow: hidden;
     border: 1px solid #103675;
     border-radius: 8px;
     background: #fff;
+
+    &:focus-within {
+        outline: 2px solid #103675;
+        outline-offset: -2px;
+    }
 }
+
 .p-recipe-archive__name-input {
     flex: 1;
     min-width: 0;
-    padding: 0 16px;
+    padding: 0 8px 0 16px;
     border: 0;
     background: transparent;
     color: #000;
     font: 500 16px / 24px $font-family-ZenKaku;
+
     &::placeholder { color: #848484; opacity: 1; }
-    &:focus-visible { outline: 2px solid #103675; outline-offset: -3px; }
+    &:focus { outline: none; }
 }
+
 .p-recipe-archive__name-submit {
     flex: 0 0 76px;
     padding: 0;
@@ -216,47 +340,13 @@
     color: #fff;
     font: 700 16px / 24px $font-family-ZenKakuAntique;
     cursor: pointer;
-}
-.p-recipe-archive__name-help { margin: 0; color: #103675; font: 500 14px / 24px $font-family-ZenKaku; }
 
-@media (max-width: 1279.98px) {
-    .p-recipe-archive__search-tab:not(.is-active) { opacity: 0.5; }
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+    }
 }
 
-@media (min-width: 768px) and (max-width: 1279.98px) {
-    .p-recipe-archive__name-panel {
-        width: calc(var(--recipe-panel-width) * var(--recipe-unit));
-        margin-left: calc(var(--recipe-panel-left) * var(--recipe-unit));
-        min-height: calc(75 * var(--recipe-unit));
-    }
-    .p-recipe-archive__name-field { width: calc(526 * var(--recipe-unit)); }
-    .p-recipe-archive__name-help { display: none; }
-}
-@media (min-width: 1280px) {
-    .p-recipe-archive__desktop-search-group > h2 { margin: 0; }
-    button.p-recipe-archive__desktop-search-title {
-        width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer;
-        transition: opacity 0.2s ease;
-        &[aria-pressed="false"] { opacity: 0.4; }
-        &[aria-pressed="true"] { opacity: 1; }
-        &[aria-pressed="false"]:hover,
-        &[aria-pressed="false"]:focus-visible { opacity: 0.65; }
-    }
-    .p-recipe-archive__search.is-name-search .p-recipe-archive__desktop-search-grid { visibility: hidden; pointer-events: none; }
-    .p-recipe-archive__name-panel {
-        position: absolute;
-        top: 3.18vw;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 52.24vw;
-        min-height: 0;
-        background: transparent;
-    }
-    .p-recipe-archive__name-field { width: 100%; height: 2.708333vw; border-radius: 0.416667vw; }
-    .p-recipe-archive__name-input { padding: 0 0.833333vw; font-size: 0.833333vw; line-height: 1.25vw; }
-    .p-recipe-archive__name-submit { flex-basis: 3.958333vw; font-size: 0.833333vw; line-height: 1.25vw; }
-    .p-recipe-archive__name-help { display: none; }
-}
 .p-recipe-archive__title-en-responsive { display: none; }
 .p-recipe-archive__search button:focus-visible {
     outline: 3px solid #00856b;
@@ -423,81 +513,6 @@
 
     &__desktop-search {
         display: none;
-    }
-
-    &__keyword {
-        width: 85.9vw;
-        margin: 8.2vw auto 0;
-    }
-
-    &__keyword-title {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 52.56vw;
-        min-height: 7.44vw;
-        margin: 0 auto;
-        font-family: $font-family-ZenKaku;
-        font-size: 5.13vw;
-        font-weight: 900;
-        line-height: 1;
-        letter-spacing: 0.08em;
-    }
-
-    &__keyword-title-text {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1.54vw;
-
-        &::before {
-            content: "";
-            position: relative;
-            top: 0.4vw;
-            display: block;
-            flex: 0 0 auto;
-            width: 5.13vw;
-            aspect-ratio: 1 / 1;
-            background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-balloon.svg");
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
-        }
-
-        &::after {
-            content: "";
-            display: block;
-            flex: 0 0 auto;
-            width: 0;
-            height: 0;
-            margin-left: 0.51vw;
-            border-style: solid;
-            border-width: 2.4vw 1.4vw 0;
-            border-color: #00a684 transparent transparent;
-        }
-    }
-
-    &__keyword-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2.05vw 1.53vw;
-        margin-top: 5.13vw;
-        padding: 4.8vw 3.84vw 0;
-        border-top: 1px dashed #B7B0AC;
-    }
-
-    &__keyword-button {
-        display: inline-flex;
-        align-items: center;
-        border: 0;
-        appearance: none;
-        background-color: transparent;
-        font-family: $font-family-ZenKaku;
-        font-size: 3.59vw;
-        line-height: 1.7;
-        letter-spacing: 0.02em;
-        cursor: pointer;
     }
 
     &__list {
@@ -702,64 +717,6 @@
             &:nth-child(4) { --recipe-sp-label-offset: -0.5; }
         }
 
-        .p-recipe-archive__keyword {
-            width: calc(335 * var(--recipe-sp-unit));
-            margin-top: calc(32 * var(--recipe-sp-unit));
-            margin-left: calc(27 * var(--recipe-sp-unit));
-        }
-
-        .p-recipe-archive__keyword-title {
-            width: calc(205 * var(--recipe-sp-unit));
-            height: calc(29 * var(--recipe-sp-unit));
-            min-height: 0;
-            margin-left: calc(72 * var(--recipe-sp-unit));
-            font-size: calc(20 * var(--recipe-sp-unit));
-            line-height: calc(29 * var(--recipe-sp-unit));
-            letter-spacing: 0.15em;
-        }
-
-        .p-recipe-archive__keyword-title-text {
-            display: block;
-            width: 100%;
-            text-align: center;
-
-            &::before {
-                position: absolute;
-                left: calc(15 * var(--recipe-sp-unit));
-                top: calc(5 * var(--recipe-sp-unit));
-                width: calc(24 * var(--recipe-sp-unit));
-                background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-balloon-desktop.svg");
-            }
-
-            &::after {
-                position: absolute;
-                left: calc(168 * var(--recipe-sp-unit));
-                top: calc(12 * var(--recipe-sp-unit));
-                width: calc(9 * var(--recipe-sp-unit));
-                height: calc(8 * var(--recipe-sp-unit));
-                margin: 0;
-                border: 0;
-                background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-arrow.svg") center / contain no-repeat;
-            }
-        }
-
-        .p-recipe-archive__keyword-list {
-            display: block;
-            margin-top: calc(10 * var(--recipe-sp-unit));
-            padding: calc(12 * var(--recipe-sp-unit)) calc(15 * var(--recipe-sp-unit)) 0;
-            border-top: 0;
-            background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/keyword-divider-sp.svg") top center / 100% auto no-repeat;
-        }
-
-        .p-recipe-archive__keyword-button {
-            display: inline;
-            padding: 0;
-            color: #000;
-            font-size: calc(14 * var(--recipe-sp-unit));
-            font-weight: 400;
-            line-height: calc(30 * var(--recipe-sp-unit));
-            letter-spacing: 0.05em;
-        }
     }
 }
 
@@ -832,46 +789,6 @@
 
         &__ingredient-button:first-child {
             border-left: 1px dashed #BEE9CB;
-        }
-
-        &__keyword {
-            width: 68.49vw;
-            margin-top: 3.65vw;
-        }
-
-        &__keyword-title {
-            width: 26.69vw;
-            min-height: 3.78vw;
-            font-size: 2.6vw;
-            line-height: 1;
-            letter-spacing: 0.15em;
-        }
-
-        &__keyword-title-text {
-            gap: 1.6vw;
-
-            &::before {
-                width: 3.13vw;
-            }
-
-            &::after {
-                position: relative;
-                top: 0.3vw;
-                left: -0.4vw;
-                border-width: 1.2vw 0.7vw 0;
-            }
-        }
-
-        &__keyword-list {
-            gap: 0 0.78vw;
-            margin-top: 1.43vw;
-            padding: 1.43vw 0 0;
-        }
-
-        &__keyword-button {
-            font-size: 1.82vw;
-            line-height: 2.14;
-            letter-spacing: 0.05em;
         }
 
         &__list {
@@ -971,7 +888,7 @@
 
             .c-archive-pagination__item {
                 width: 5.6vw;
-                height: 5.6vw;
+                height: var(--recipe-page-item-height);
                 font-size: 2.08vw;
                 line-height: 1;
             }
@@ -1100,45 +1017,6 @@
             border-left: 1px dashed #BEE9CB;
         }
 
-        &__keyword {
-            width: 51.37vw;
-            margin-top: 2.73vw;
-        }
-
-        &__keyword-title {
-            width: 20.02vw;
-            min-height: 2.83vw;
-            font-size: 1.95vw;
-            line-height: 1;
-            letter-spacing: 0.15em;
-        }
-
-        &__keyword-title-text {
-            gap: 1.17vw;
-
-            &::before {
-                top: 0.1vw;
-                width: 2.34vw;
-            }
-
-            &::after {
-                margin-left: 0.15vw;
-                border-width: 0.78vw 0.44vw 0;
-            }
-        }
-
-        &__keyword-list {
-            gap: 0 0.68vw;
-            margin-top: 1.07vw;
-            padding: 1.07vw 0 0;
-        }
-
-        &__keyword-button {
-            font-size: 1.37vw;
-            line-height: 2.14;
-            letter-spacing: 0.05em;
-        }
-
         &__list {
             margin-top: 10.16vw;
             padding: 6vw 0 17vw;
@@ -1243,7 +1121,7 @@
 
             .c-archive-pagination__item {
                 width: calc(38.72 / 1024 * 100vw);
-                height: calc(37.84 / 1024 * 100vw);
+                height: var(--recipe-page-item-height);
                 font-size: calc(14.08 / 1024 * 100vw);
             }
 
@@ -1288,7 +1166,7 @@
 
             .c-archive-pagination__item {
                 width: 4.2vw;
-                height: 4.2vw;
+                height: var(--recipe-page-item-height);
                 font-size: 1.56vw;
                 line-height: 1;
             }
@@ -1340,10 +1218,6 @@
         --recipe-tabs-left: 196;
         --recipe-panel-left: 0;
         --recipe-panel-width: 768;
-        --recipe-keyword-left: 122;
-        --recipe-keyword-heading-left: 162;
-        --recipe-keyword-icon-left: 8;
-        --recipe-keyword-arrow-left: 179;
 
         &__heading {
             width: calc(219 * var(--recipe-unit));
@@ -1420,64 +1294,6 @@
             &:nth-child(5) { --recipe-label-offset: 0.67; }
         }
 
-        &__keyword {
-            width: calc(526 * var(--recipe-unit));
-            margin-top: calc(28 * var(--recipe-unit));
-            margin-left: calc(var(--recipe-keyword-left) * var(--recipe-unit));
-        }
-
-        &__keyword-title {
-            width: calc(205 * var(--recipe-unit));
-            height: calc(29 * var(--recipe-unit));
-            min-height: 0;
-            margin-left: calc(var(--recipe-keyword-heading-left) * var(--recipe-unit));
-            font-size: calc(20 * var(--recipe-unit));
-            line-height: calc(29 * var(--recipe-unit));
-            letter-spacing: 0.15em;
-        }
-
-        &__keyword-title-text {
-            display: block;
-            width: 100%;
-            text-align: center;
-
-            &::before {
-                position: absolute;
-                top: calc(5 * var(--recipe-unit));
-                left: calc(var(--recipe-keyword-icon-left) * var(--recipe-unit));
-                width: calc(24 * var(--recipe-unit));
-                background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-balloon-desktop.svg");
-            }
-
-            &::after {
-                position: absolute;
-                top: calc(12 * var(--recipe-unit));
-                left: calc(var(--recipe-keyword-arrow-left) * var(--recipe-unit));
-                width: calc(9 * var(--recipe-unit));
-                height: calc(8 * var(--recipe-unit));
-                margin: 0;
-                border: 0;
-                background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-arrow.svg") center / contain no-repeat;
-            }
-        }
-
-        &__keyword-list {
-            display: block;
-            margin-top: calc(11 * var(--recipe-unit));
-            padding: calc(11 * var(--recipe-unit)) 0 0;
-            border-top: 0;
-            background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/keyword-divider-responsive.svg") top center / 100% auto no-repeat;
-        }
-
-        &__keyword-button {
-            display: inline;
-            padding: 0;
-            color: #000;
-            font-size: calc(14 * var(--recipe-unit));
-            font-weight: 400;
-            line-height: calc(30 * var(--recipe-unit));
-            letter-spacing: 0.05em;
-        }
     }
 }
 
@@ -1489,10 +1305,6 @@
         --recipe-tabs-left: 324;
         --recipe-panel-left: 138;
         --recipe-panel-width: 786;
-        --recipe-keyword-left: 268;
-        --recipe-keyword-heading-left: 148;
-        --recipe-keyword-icon-left: 15;
-        --recipe-keyword-arrow-left: 168;
 
         .p-recipe-archive__ingredient-button {
             --recipe-label-offset: 0.72;
@@ -1787,52 +1599,6 @@
             }
         }
 
-        &__keyword {
-            width: 52.24vw;
-            margin-top: 2.34vw;
-        }
-
-        &__keyword-title {
-            width: 10.68vw;
-            min-height: 1.51vw;
-            font-size: 1.04vw;
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: 0.15em;
-        }
-
-        &__keyword-title-text {
-            gap: 0.63vw;
-
-            &::before {
-                top: 0;
-                width: 1.25vw;
-                background-image: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/icon_keyword-balloon-desktop.svg");
-            }
-
-            &::after {
-                display: none;
-            }
-        }
-
-        &__keyword-list {
-            display: block;
-            margin-top: 0.73vw;
-            padding: 0.99vw 0 0;
-            border-top: 0;
-            background: url("/wp-content/themes/foods-selectioncojp-theme/img/page/recipe/keyword-divider-desktop.svg") top center / 100% auto no-repeat;
-        }
-
-        &__keyword-button {
-            display: inline;
-            padding: 0;
-            color: #000;
-            font-weight: 400;
-            font-size: 0.73vw;
-            line-height: 2.14;
-            letter-spacing: 0.05em;
-        }
-
         &__list {
             margin-top: 3.22vw;
             padding: 6.19vw 0 24vw;
@@ -1947,7 +1713,7 @@
 
             .c-archive-pagination__item {
                 width: 2.29vw;
-                height: 2.24vw;
+                height: var(--recipe-page-item-height);
                 font-size: 0.83vw;
                 line-height: 1;
             }
@@ -1988,9 +1754,4 @@
     .l-footer {
         margin-top: -19.8vw;
     }
-}
-
-.p-recipe-archive__desktop-search-card:disabled {
-    cursor: default;
-    opacity: 1;
 }

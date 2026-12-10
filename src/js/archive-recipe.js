@@ -2,6 +2,16 @@ import '../scss/archive-recipe.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
     const mobileViewport = window.matchMedia('(max-width: 767px)');
+    const freeSearch = document.querySelector('[data-mobile-placeholder]');
+    if (freeSearch) {
+        const desktopPlaceholder = freeSearch.placeholder;
+        const syncPlaceholder = () => {
+            freeSearch.placeholder = mobileViewport.matches ? freeSearch.dataset.mobilePlaceholder : desktopPlaceholder;
+        };
+        syncPlaceholder();
+        mobileViewport.addEventListener('change', syncPlaceholder);
+    }
+
     const results = document.querySelector('.p-recipe-archive[data-recipe-page-size]');
     const syncResultPageSize = () => {
         if (!results) return;
@@ -18,10 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     syncResultPageSize();
     mobileViewport.addEventListener('change', syncResultPageSize);
-    document.querySelectorAll('form.p-recipe-archive__search').forEach(form => {
+    document.querySelectorAll('form.p-recipe-archive__search, form.p-recipe-archive__free-search').forEach(form => {
         form.addEventListener('submit', event => {
             const input = form.querySelector('.p-recipe-archive__name-input');
-            if (event.submitter?.classList.contains('p-recipe-archive__name-submit') && !input.value.trim()) {
+            if (input && !input.value.trim()) {
                 event.preventDefault();
                 input.focus();
                 return;
@@ -38,45 +48,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const tabs = [...document.querySelectorAll('[data-recipe-search-tab]')];
-    const panel = document.getElementById('recipe-search-panel');
-    if (!panel || !tabs.length) return;
-
-    const form = panel.closest('form');
-    const namePanel = form.querySelector('.p-recipe-archive__name-panel');
-    namePanel.querySelector('input').addEventListener('keydown', event => {
-        if (event.key !== 'Enter' || event.isComposing) return;
-        event.preventDefault();
-        form.requestSubmit(namePanel.querySelector('button'));
-    });
-
-    const activateTab = tab => {
-        tabs.forEach(item => {
-            const selected = item.dataset.recipeSearchTab === tab.dataset.recipeSearchTab;
-            item.classList.toggle('is-active', selected);
-            if (item.getAttribute('role') === 'tab') {
-                item.setAttribute('aria-selected', String(selected));
-                item.tabIndex = selected ? 0 : -1;
-            } else {
-                item.setAttribute('aria-pressed', String(selected));
-            }
+    const activateTab = selected => {
+        tabs.forEach(tab => {
+            const active = tab === selected;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
         });
-        const nameSearch = tab.dataset.recipeSearchTab === 'name';
-        form.classList.toggle('is-name-search', nameSearch);
-        panel.hidden = nameSearch;
-        namePanel.hidden = !nameSearch;
-        namePanel.querySelectorAll('input, button').forEach(control => { control.disabled = !nameSearch; });
     };
 
-    tabs.forEach(tab => {
+    tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => activateTab(tab));
         tab.addEventListener('keydown', event => {
-            let next;
-            const peers = tabs.filter(item => item.getAttribute('role') === tab.getAttribute('role'));
-            const position = peers.indexOf(tab);
-            if (event.key === 'ArrowRight') next = peers[(position + 1) % peers.length];
-            if (event.key === 'ArrowLeft') next = peers[(position + peers.length - 1) % peers.length];
-            if (event.key === 'Home') next = peers[0];
-            if (event.key === 'End') next = peers[peers.length - 1];
+            const next = {
+                ArrowLeft: tabs[(index + tabs.length - 1) % tabs.length],
+                ArrowRight: tabs[(index + 1) % tabs.length],
+                Home: tabs[0],
+                End: tabs[tabs.length - 1],
+            }[event.key];
             if (!next) return;
             event.preventDefault();
             activateTab(next);
