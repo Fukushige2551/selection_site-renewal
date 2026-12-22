@@ -451,7 +451,7 @@ get_header();
             <?php else : ?>
             <p class="c-recipe-external-notice p-recipe-archive__external-notice">
                 <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
-                <span>ふれあい交差点レシピに移動します</span>
+                <span>外部URLに移動します</span>
             </p>
             <?php
             $recipe_sp_card_decorations = [

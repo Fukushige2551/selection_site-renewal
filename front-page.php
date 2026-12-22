@@ -716,7 +716,7 @@
             <p class="c-recipe-external-notice p-front-page__recipe__external-notice">
                 <span class="c-bg__positioned p-front-page__bg--recipe--07" aria-hidden="true"></span>
                 <img class="c-recipe-external-icon" src="<?php echo esc_url(get_template_directory_uri() . '/img/page/recipe/icon_external-link.svg'); ?>" alt="">
-                <span class="p-front-page__recipe__external-notice-mobile">ふれあい交差点レシピに移動します</span>
+                <span class="p-front-page__recipe__external-notice-mobile">外部URLに移動します</span>
                 <span class="p-front-page__recipe__external-notice-desktop">外部URLに移動します</span>
             </p>
             <div class="c-recipe-card-wrapper">
