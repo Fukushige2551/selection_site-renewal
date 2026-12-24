@@ -2292,8 +2292,8 @@ function foods_render_recipe_external_preview_script() {
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'button';
-    button.textContent = '外部レシピをプレビュー';
+    button.className = corePreview.className;
+    button.append(...corePreview.childNodes);
     corePreview.replaceWith(button);
 
     const getExternalUrl = () => {
