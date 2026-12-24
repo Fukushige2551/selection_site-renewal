@@ -2274,7 +2274,59 @@ add_action('current_screen', static function ($screen) {
     ] as $name) {
         add_filter('acf/prepare_field/key=field_recipe_' . $name, '__return_false');
     }
+
+    add_action('admin_head', static function () {
+        echo '<style>#preview-action #post-preview { display: none; }</style>';
+    });
+    add_action('admin_footer', 'foods_render_recipe_external_preview_script');
 });
+
+function foods_render_recipe_external_preview_script() {
+    wp_print_inline_script_tag(<<<'JS'
+(() => {
+    const corePreview = document.querySelector('#preview-action #post-preview');
+    const field = document.querySelector('input[name="acf[field_recipe_external_url]"]');
+    if (!corePreview) {
+        return;
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button';
+    button.textContent = '外部レシピをプレビュー';
+    corePreview.replaceWith(button);
+
+    const getExternalUrl = () => {
+        const value = field?.value.trim() ?? '';
+        if (!/^https?:\/\/[^/\\?#\s]/i.test(value)) {
+            return '';
+        }
+
+        try {
+            return new URL(value).href;
+        } catch {
+            return '';
+        }
+    };
+
+    const updateButton = () => {
+        button.disabled = !getExternalUrl();
+    };
+
+    field?.addEventListener('input', updateButton);
+    field?.addEventListener('change', updateButton);
+    window.addEventListener('pageshow', updateButton);
+    button.addEventListener('click', () => {
+        const url = getExternalUrl();
+        if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    });
+    updateButton();
+})();
+JS
+    );
+}
 
 add_action('add_meta_boxes_recipe', static function () {
     remove_meta_box('acf-group_foods_recipe_provenance', 'recipe', 'normal');
